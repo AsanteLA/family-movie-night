@@ -210,6 +210,46 @@ function eatOptions(theaterId) {
   return { favs, near };
 }
 
+// Tappable cuisine filters for the restaurant list. A place can sit in more than one.
+const CUISINES = [
+  ["Mexican", ["mexican", "tex-mex", "taco"]],
+  ["Burgers", ["burger", "hot dog"]],
+  ["Pizza", ["pizza"]],
+  ["American", ["american", "steak house", "barbecue", "diner", "grill", "regional", "wings"]],
+  ["Chicken", ["chicken", "fried chicken", "wings"]],
+  ["Sandwiches", ["sandwich", "bagel", "salad", "health food"]],
+  ["Asian", ["asian", "chinese", "thai", "korean", "vietnamese", "japanese", "sushi", "ramen", "poke", "teppanyaki", "mongolian", "mongolian grill", "filipino", "indonesian"]],
+  ["Sushi", ["sushi", "japanese", "poke", "ramen", "teppanyaki"]],
+  ["Chinese", ["chinese"]],
+  ["Thai", ["thai"]],
+  ["Indian", ["indian", "curry"]],
+  ["Italian", ["italian", "pasta"]],
+  ["Latin", ["venezuelan", "brazilian", "peruvian", "colombian", "honduran"]],
+  ["Mediterranean", ["greek", "mediterranean", "middle eastern", "persian"]],
+  ["Seafood", ["seafood", "fish and chips", "hawaiian", "poke"]],
+  ["Breakfast", ["breakfast", "brunch", "waffle", "crepe", "bagel"]],
+  ["Treats", ["donut", "ice cream", "dessert", "frozen yogurt", "juice", "smoothie", "soda", "açaí", "pretzel", "popcorn"]],
+];
+const cuisineTags = (r) => String(r.cuisine || "").toLowerCase().split(/[;,]/).map((x) => x.trim()).filter(Boolean);
+function inCuisine(r, label) {
+  if (label === "Fast food") return !!r.fastFood;
+  const keys = CUISINES.find(([l]) => l === label)?.[1] || [];
+  return cuisineTags(r).some((c) => keys.includes(c));
+}
+
+function renderEatChips(near) {
+  const el = $("eat-chips");
+  if (!el) return;
+  // Only offer a filter when it would show at least 2 places near this theater.
+  const opts = [...CUISINES.map(([l]) => l), "Fast food"]
+    .map((l) => [l, near.filter((r) => inCuisine(r, l)).length])
+    .filter(([, n]) => n >= 2)
+    .sort((a, b) => b[1] - a[1]);
+  if (S.eatCuisine && !opts.some(([l]) => l === S.eatCuisine)) S.eatCuisine = "";
+  el.innerHTML = [["", near.length, "All"], ...opts].map(([l, n, txt]) =>
+    `<button type="button" class="chip" data-eat-chip="${esc(l)}" aria-pressed="${(S.eatCuisine || "") === l}">${esc(txt || l)} <span class="chip-n">${n}</span></button>`).join("");
+}
+
 function renderWhere() {
   const show = S.poll.status !== "closed";
   $("where").hidden = !show;
@@ -229,6 +269,7 @@ function renderWhere() {
         <span id="eat-current" class="eat-current"></span>
       </div>
       <input type="search" id="eat-search" class="eat-search" placeholder="Search restaurants" aria-label="Search restaurants near ${esc(t.name)}" value="${esc(S.eatSearch || "")}" ${disabled}>
+      <div id="eat-chips" class="chips small eat-chips" role="group" aria-label="Filter by type of food"></div>
       <div id="eat-list" class="eat-list" role="radiogroup" aria-label="Restaurants near ${esc(t.name)}"></div>
     </div>` : `<p class="hint eat-empty">Pick a theater to see places to eat nearby.</p>`);
   if (t) renderEatList();
@@ -243,7 +284,11 @@ function renderEatList() {
   const all = [...favs, ...near];
   const isOther = cur && !all.some((r) => r.name === cur);
   const q = (S.eatSearch || "").trim().toLowerCase();
-  const match = (r) => !q || r.name.toLowerCase().includes(q) || (r.cuisine || "").toLowerCase().includes(q);
+  const chip = S.eatCuisine || "";
+  const match = (r) => (!chip || inCuisine(r, chip)) &&
+    (!q || r.name.toLowerCase().includes(q) || (r.cuisine || "").toLowerCase().includes(q));
+  const filtering = q || chip;
+  renderEatChips(near);
   const t = theaterById(S.theater);
   const city = t.address.split(",").slice(-2).join(",").trim(); // e.g. "Lehi, UT 84043"
   // Opens the place in Google Maps, which shows its rating, reviews, hours and photos.
@@ -262,14 +307,14 @@ function renderEatList() {
     ["1 to 3 miles", near.filter((r) => r.miles > 1 && r.miles <= 3)],
     [`3 to ${S.nearby?.radiusMiles || 5} miles`, near.filter((r) => r.miles > 3)],
   ];
-  let html = q ? "" : row("", "No preference");
+  let html = filtering ? "" : row("", "No preference");
   for (const [label, rs] of groups) {
     const shown = rs.filter(match);
     if (!shown.length) continue;
     html += `<div class="eat-group">${esc(label)}</div>` + shown.map((r) =>
       row(r.name, r.name, [r.miles != null ? `${r.miles} mi` : "", r.cuisine || (r.fastFood ? "Fast food" : "")].filter(Boolean).join(" · "), r)).join("");
   }
-  if (q && !html) html = `<p class="hint eat-none">No places match “${esc(S.eatSearch)}”.</p>`;
+  if (filtering && !html) html = `<p class="hint eat-none">No ${esc(chip ? chip.toLowerCase() + " " : "")}places${q ? ` match “${esc(S.eatSearch)}”` : ""}.</p>`;
   html += `<div class="eat-group">Not listed?</div>
     <button type="button" class="eat-row" role="radio" aria-checked="${isOther || S.eatOther === true}" data-eat-pick="${OTHER}" ${disabled}><span class="eat-name">Somewhere else…</span></button>
     <input type="text" class="eat-other" data-eat-other placeholder="Type the restaurant name" maxlength="80" value="${isOther ? esc(cur) : ""}" ${isOther || S.eatOther === true ? "" : "hidden"} ${disabled}>`;
@@ -449,6 +494,12 @@ document.addEventListener("click", async (e) => {
   if (e.target.closest("[data-link]")) return;
   const card = e.target.closest(".card[data-id]");
   if (card) { toggleRank(Number(card.dataset.id)); return; }
+  const ec = e.target.closest("[data-eat-chip]");
+  if (ec) {
+    S.eatCuisine = S.eatCuisine === ec.dataset.eatChip ? "" : ec.dataset.eatChip;
+    renderEatList(); $("eat-list").scrollTop = 0;
+    return;
+  }
   const eat = e.target.closest("[data-eat-pick]");
   if (eat && S.theater) {
     const v = eat.dataset.eatPick;
@@ -468,7 +519,7 @@ document.addEventListener("keydown", (e) => {
 });
 document.addEventListener("change", (e) => {
   if (e.target.name === "theater") {
-    S.theater = e.target.value; S.eatSearch = ""; S.eatOther = false;
+    S.theater = e.target.value; S.eatSearch = ""; S.eatCuisine = ""; S.eatOther = false;
     saveDraft(S.sent); renderWhere();
     $("eat-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }

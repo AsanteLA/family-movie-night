@@ -240,3 +240,8 @@ h1 { text-transform: uppercase; letter-spacing: .04em; font-weight: 800; color: 
 .eat-rating { color: var(--accent); font-weight: 600; }
 .eat-rating:empty + .eat-dot { display: none; }
 .eat-credit { margin: 10px 4px 2px; font-size: 12px; color: var(--muted); }
+
+/* Cuisine filter chips above the restaurant list */
+.chips.small.eat-chips { margin: 10px 0 0; padding: 0 0 4px; }
+.eat-chips .chip-n { opacity: .6; font-weight: 400; margin-left: 2px; }
+.eat-chips .chip[aria-pressed="true"] .chip-n { opacity: .8; }
