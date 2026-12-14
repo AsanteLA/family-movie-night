@@ -448,7 +448,7 @@ function renderDone() {
     <p class="hint">${waiting.length ? `Still waiting on ${esc(waiting.join(", "))}.` : "Everyone has voted! 🎉"} Results show here when voting closes ${esc(fmtDate(S.poll.closesAt, { weekday: "short", hour: "numeric", minute: "2-digit" }))}.</p>
     <div class="done-actions">
       <button type="button" class="btn primary" data-goto="mv1">Change my vote</button>
-      <button type="button" class="btn" data-goto="who">Vote as someone else</button>
+      <button type="button" class="btn" data-see-results>See results so far</button>
     </div>`;
 }
 
@@ -510,15 +510,32 @@ function renderBallots() {
   const votes = [...(S.poll.votes || [])].sort((a, b) => S.config.family.indexOf(a.name) - S.config.family.indexOf(b.name));
   el.hidden = !votes.length || S.poll.status === "upcoming" || (flowOn() && S.step !== "done");
   if (el.hidden) return;
-  let lead = "";
-  if (S.poll.status === "open") {
-    const live = tally(votes, S.config.theaters.map((t) => t.id));
-    if (live.movieTie.length) lead = `Tied for the lead: ${live.movieTie.join(" and ")}`;
-    else if (live.movie) lead = `Leading so far: ${movieById(live.movie.id)?.title || live.movie.title} (${live.movie.points} ${live.movie.points === 1 ? "pt" : "pts"})`;
-    if (live.restaurant && lead) lead += live.restaurantTie.length ? ` · Dinner tied: ${live.restaurantTie.join(" and ")}` : ` · Dinner: ${live.restaurant.name} (${live.restaurant.points} ${live.restaurant.points === 1 ? "pt" : "pts"})`;
+  if (S.poll.status !== "open") {
+    el.innerHTML = `<h2>Everyone's votes</h2><ul class="ballots">${votes.map(ballotHtml).join("")}</ul>`;
+    return;
   }
-  el.innerHTML = `<h2>${S.poll.status === "open" ? "Votes so far" : "Everyone's votes"}</h2>
-    ${lead ? `<p class="hint">${esc(lead)}</p>` : ""}
+  // Live standings while voting is open.
+  const live = tally(votes, S.config.theaters.map((t) => t.id));
+  const pts = (n) => `${n} ${n === 1 ? "pt" : "pts"}`;
+  const bars = (rows, label, value, who) => {
+    const top = Math.max(1, ...rows.map(value));
+    return `<ol class="live-list">${rows.map((r, i) => `<li class="${i === 0 ? "lead" : ""}">
+        <div class="live-row"><span class="live-name">${i === 0 ? "👑 " : ""}${esc(label(r))}</span><span class="live-pts">${esc(pts(value(r)))}</span></div>
+        <div class="live-bar"><span style="width:${Math.round(value(r) / top * 100)}%"></span></div>
+        ${who(r) ? `<div class="live-who">${esc(who(r))}</div>` : ""}
+      </li>`).join("")}</ol>`;
+  };
+  const movieTitle = (r) => movieById(r.id)?.title || r.title;
+  const theaterRows = live.theaterRank.map((x) => ({ ...x, voters: votes.filter((v) => v.theater === x.id).map((v) => v.name) }));
+  el.innerHTML = `<h2>Results so far</h2>
+    <p class="hint">${votes.length} of ${S.config.family.length} have voted. Points: 1st = 3, 2nd = 2, 3rd = 1. Final results lock in when voting closes.</p>
+    <h3 class="live-h">Movie ${live.movieTie.length ? `<span class="tie">Tied for the lead</span>` : ""}</h3>
+    ${live.movieRank.length ? bars(live.movieRank.slice(0, 6), movieTitle, (r) => r.points, (r) => r.voters.join(", ")) : `<p class="hint">No movie votes yet.</p>`}
+    <h3 class="live-h">Theater</h3>
+    ${theaterRows.length ? bars(theaterRows, (r) => theaterById(r.id)?.name || r.id, (r) => r.votes, (r) => r.voters.join(", ")).replace(/ pts?</g, (m) => m.replace("pt", "vote")) : `<p class="hint">No theater votes yet.</p>`}
+    ${live.restaurantRank.length ? `<h3 class="live-h">Dinner <span class="hint-inline">near ${esc(theaterById(live.theater)?.name.replace(/^Megaplex /, "") || "")}</span> ${live.restaurantTie.length ? `<span class="tie">Tied</span>` : ""}</h3>
+    ${bars(live.restaurantRank.slice(0, 5), (r) => r.name, (r) => r.points, (r) => r.voters.join(", "))}` : ""}
+    <h3 class="live-h">Everyone's picks</h3>
     <ul class="ballots">${votes.map(ballotHtml).join("")}</ul>`;
 }
 
@@ -669,6 +686,7 @@ document.addEventListener("click", async (e) => {
     } else pickEat(v);
     return;
   }
+  if (e.target.closest("[data-see-results]")) { $("ballots").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }); return; }
   const g = e.target.closest("[data-goto]");
   if (g) { go(g.dataset.goto); return; }
   if (e.target.closest("#flow-back")) { history.back(); return; }
