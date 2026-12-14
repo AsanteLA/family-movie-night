@@ -13,6 +13,7 @@
     "pollOpensHour": 18,
     "pollHours": 48,
     "overrides": {
+      "2026-12": { "date": "2026-12-16", "pollOpens": "2026-12-13T21:30", "note": "Test vote. Delete this line after testing." },
       "2027-01": { "date": "2027-01-16" }
     }
   },
