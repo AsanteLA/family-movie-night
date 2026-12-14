@@ -387,3 +387,13 @@ h1 { text-transform: uppercase; letter-spacing: .04em; font-weight: 800; color: 
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .live-bar span { animation: none; } }
 #ballots { scroll-margin-top: 72px; }
+
+/* Marquee bulbs: centred rows with even space above and below the text */
+.top::before, .top::after { background-position: center 50%; }
+.top::before { top: 12px; }
+.top::after { bottom: 12px; }
+.flow-mode .top { padding: 38px 0 36px; }
+.flow-mode .top h1 { line-height: 1.1; margin: 0 0 8px; }
+.flow-mode .status { align-items: center; }
+.top { text-align: center; }
+.top .status { justify-content: center; }
