@@ -44,7 +44,7 @@ function usRelease(details) {
 
 async function buildMovies() {
   const seen = new Map();
-  for (let page = 1; page <= 4 && seen.size < maxMovies * 1.5; page++) {
+  for (let page = 1; page <= 6 && seen.size < maxMovies * 3; page++) {
     const r = await tmdb("/discover/movie", {
       region,
       with_release_type: "2|3",
@@ -58,12 +58,15 @@ async function buildMovies() {
     for (const m of r.results) if (!seen.has(m.id)) seen.set(m.id, m);
     if (page >= r.total_pages) break;
   }
-  const picks = [...seen.values()].slice(0, maxMovies);
   const movies = [];
-  for (const m of picks) {
+  // Look up candidates in popularity order until we have enough that first opened in the window
+  // (older movies can match only because of a re-release, so we skip those).
+  for (const m of [...seen.values()].slice(0, maxMovies * 3)) {
+    if (movies.length >= maxMovies) break;
     const d = await tmdb(`/movie/${m.id}`, { append_to_response: "release_dates,videos", language: "en-US" });
     const rel = usRelease(d);
     const trailer = (d.videos?.results || []).find((v) => v.site === "YouTube" && v.type === "Trailer");
+    if (!rel.date || rel.date < from || rel.date > to) continue;
     movies.push({
       id: d.id,
       title: d.title,
@@ -79,7 +82,7 @@ async function buildMovies() {
       tmdbUrl: `https://www.themoviedb.org/movie/${d.id}`,
     });
   }
-  return movies.filter((m) => m.releaseDate && m.releaseDate <= to);
+  return movies;
 }
 
 // ---------- Gracenote showtimes (optional) ----------
