@@ -1,7 +1,7 @@
 {
   "siteTitle": "Family Movie Night",
-  "family": ["Mom", "Dad", "Kid 1", "Kid 2"],
-  "organizer": "Mom",
+  "family": ["Blake", "Mindy", "Doug", "Judy", "Abbie", "Asante"],
+  "organizer": "Asante",
   "timeZone": "America/Denver",
 
   "apiUrl": "https://52ht6r577h.execute-api.us-east-2.amazonaws.com",

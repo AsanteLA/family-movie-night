@@ -34,9 +34,9 @@ test("current poll rolls to next month after movie night", () => {
 test("tally ranks movies 3/2/1 and picks dinner for winning theater", () => {
   const A = { id: 1, title: "A" }, B = { id: 2, title: "B" }, C = { id: 3, title: "C" };
   const r = tally([
-    { name: "Mom", movies: [A, B, C], theater: "daybreak", restaurants: { daybreak: "Kneaders", "jordan-commons": "X" } },
-    { name: "Dad", movies: [B, A], theater: "daybreak", restaurants: { daybreak: "kneaders " } },
-    { name: "Kid", movies: [B], theater: "jordan-commons", restaurants: { "jordan-commons": "X" } },
+    { name: "Blake", movies: [A, B, C], theater: "daybreak", restaurants: { daybreak: "Kneaders", "jordan-commons": "X" } },
+    { name: "Mindy", movies: [B, A], theater: "daybreak", restaurants: { daybreak: "kneaders " } },
+    { name: "Doug", movies: [B], theater: "jordan-commons", restaurants: { "jordan-commons": "X" } },
   ], ["daybreak", "jordan-commons", "thanksgiving-point"]);
   assert.equal(r.movie.title, "B"); // 2 + 3 + 3 = 8 vs A 3 + 2 = 5
   assert.equal(r.movie.points, 8);
@@ -44,7 +44,7 @@ test("tally ranks movies 3/2/1 and picks dinner for winning theater", () => {
   assert.equal(r.restaurant.name, "Kneaders");
   assert.equal(r.restaurant.votes, 2);
   assert.deepEqual(r.movieTie, []);
-  const t = tally([{ name: "Mom", movies: [A, B] }, { name: "Dad", movies: [B, A] }]);
+  const t = tally([{ name: "Blake", movies: [A, B] }, { name: "Mindy", movies: [B, A] }]);
   assert.deepEqual(t.movieTie.sort(), ["A", "B"]);
 });
 
@@ -63,7 +63,7 @@ test("vote API enforces the 48-hour window, family list and code", async () => {
   let clock = new Date("2027-02-03T12:00:00Z");
   const store = memStore();
   const h = makeHandler({ store, familyCode: "popcorn", now: () => clock });
-  const vote = { name: "Mom", code: "popcorn", movies: [{ id: 10, title: "Ten" }], theater: "daybreak", restaurants: { daybreak: "Kneaders" } };
+  const vote = { name: "Blake", code: "popcorn", movies: [{ id: 10, title: "Ten" }], theater: "daybreak", restaurants: { daybreak: "Kneaders" } };
 
   let r = await h(req("PUT", "/poll/2027-02/vote", vote));
   assert.equal(r.statusCode, 409, "before opening");
@@ -79,7 +79,7 @@ test("vote API enforces the 48-hour window, family list and code", async () => {
   assert.equal(r.statusCode, 200);
   let body = JSON.parse(r.body);
   assert.equal(body.status, "open");
-  assert.deepEqual(body.voters.map((v) => v.name), ["Mom"]);
+  assert.deepEqual(body.voters.map((v) => v.name), ["Blake"]);
   assert.equal(body.results, undefined, "no results while open");
 
   clock = new Date("2027-02-06T01:00:01Z");
