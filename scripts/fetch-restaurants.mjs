@@ -14,19 +14,25 @@ const UA = "family-movie-night (static site restaurant list)";
 async function overpass(query) {
   let lastErr;
   for (const url of ENDPOINTS) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
       try {
         const res = await fetch(url, {
           method: "POST",
           headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": UA },
           body: "data=" + encodeURIComponent(query),
         });
-        if (res.ok) return (await res.json()).elements;
-        lastErr = new Error(`HTTP ${res.status} from ${url}`);
+        const text = await res.text();
+        if (res.ok) {
+          try { return JSON.parse(text).elements; }
+          catch { lastErr = new Error(`Map service sent an error page: ${text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200)}`); }
+        } else {
+          lastErr = new Error(`HTTP ${res.status} from ${url}`);
+        }
+        console.warn(`Attempt ${attempt} at ${url} failed: ${lastErr.message}`);
       } catch (err) {
         lastErr = err;
       }
-      await new Promise((r) => setTimeout(r, 4000 * attempt));
+      await new Promise((r) => setTimeout(r, 15000 * attempt));
     }
   }
   throw lastErr;
@@ -87,7 +93,7 @@ function cleanCuisine(c) {
 }
 
 async function nearby(theater) {
-  const q = `[out:json][timeout:60];nwr["amenity"~"^(restaurant|fast_food)$"]["name"](around:${RADIUS_M},${theater.lat},${theater.lon});out center tags;`;
+  const q = `[out:json][timeout:120];nwr["amenity"~"^(restaurant|fast_food)$"]["name"](around:${RADIUS_M},${theater.lat},${theater.lon});out center tags;`;
   const els = await overpass(q);
   const best = new Map();
   for (const e of els) {
@@ -114,7 +120,7 @@ try {
   for (const t of theaters) {
     out.theaters[t.id] = { lat: t.lat, lon: t.lon, restaurants: await nearby(t) };
     console.log(`${t.name}: ${out.theaters[t.id].restaurants.length} places within ${RADIUS_MILES} miles`);
-    await new Promise((r) => setTimeout(r, 2000));
+    await new Promise((r) => setTimeout(r, 10000));
   }
   writeFileSync(outFile, JSON.stringify(out, null, 1));
 } catch (err) {

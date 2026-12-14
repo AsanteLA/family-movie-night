@@ -30,6 +30,8 @@
       "name": "Megaplex Daybreak",
       "address": "11068 S Grandville Ave, South Jordan, UT 84009",
       "zip": "84009",
+      "lat": 40.54985,
+      "lon": -112.02036,
       "gracenoteMatch": "Daybreak",
       "url": "https://megaplex.com/"
     },
@@ -46,6 +48,8 @@
       "name": "Megaplex Thanksgiving Point",
       "address": "2935 N Thanksgiving Way, Lehi, UT 84043",
       "zip": "84043",
+      "lat": 40.42489,
+      "lon": -111.88487,
       "gracenoteMatch": "Thanksgiving Point",
       "url": "https://megaplex.com/"
     }
