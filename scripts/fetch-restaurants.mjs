@@ -7,14 +7,17 @@ import { readFileSync, writeFileSync } from "node:fs";
 const outFile = process.argv[2] || new URL("../site/restaurants-nearby.json", import.meta.url).pathname;
 const config = JSON.parse(readFileSync(new URL("../site/config.json", import.meta.url), "utf8"));
 const RADIUS_MILES = config.restaurantRadiusMiles || 5;
-const RADIUS_M = Math.round(RADIUS_MILES * 1609.344);
-const ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+const ENDPOINTS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
 const UA = "family-movie-night (static site restaurant list)";
 
 async function overpass(query) {
   let lastErr;
   for (const url of ENDPOINTS) {
-    for (let attempt = 1; attempt <= 3; attempt++) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
       try {
         const res = await fetch(url, {
           method: "POST",
@@ -93,7 +96,11 @@ function cleanCuisine(c) {
 }
 
 async function nearby(theater) {
-  const q = `[out:json][timeout:120];nwr["amenity"~"^(restaurant|fast_food)$"]["name"](around:${RADIUS_M},${theater.lat},${theater.lon});out center tags;`;
+  // A box around the theater is much cheaper for the map service than a radius search;
+  // the corners are trimmed to the radius below.
+  const dLat = RADIUS_MILES / 69.0, dLon = RADIUS_MILES / (69.17 * Math.cos(toRad(theater.lat)));
+  const bbox = [theater.lat - dLat, theater.lon - dLon, theater.lat + dLat, theater.lon + dLon].map((n) => n.toFixed(5)).join(",");
+  const q = `[out:json][timeout:90];(nwr["amenity"="restaurant"]["name"](${bbox});nwr["amenity"="fast_food"]["name"](${bbox}););out center tags;`;
   const els = await overpass(q);
   const best = new Map();
   for (const e of els) {
