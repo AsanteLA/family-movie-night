@@ -248,9 +248,12 @@ function renderEatList() {
   const city = t.address.split(",").slice(-2).join(",").trim(); // e.g. "Lehi, UT 84043"
   // Opens the place in Google Maps, which shows its rating, reviews, hours and photos.
   const infoUrl = (r) => mapLink(r.address ? `${r.name}, ${r.address}, UT` : `${r.name} near ${city}`);
-  const row = (value, title, sub = "", r = null) => `<div class="eat-item">
+  const tpos = S.nearby?.theaters?.[S.theater] || {};
+  const rated = (r) => S.config.googleMapsKey && r && !/megaplex/i.test(r.name);
+  const rateAttrs = (r) => rated(r) ? ` data-rk="${esc(S.theater + "|" + r.name)}" data-q="${esc(r.address ? `${r.name}, ${r.address}, UT` : `${r.name}, ${city}`)}" data-lat="${r.lat ?? tpos.lat ?? ""}" data-lon="${r.lon ?? tpos.lon ?? ""}" data-near="${r.lat ? 1 : 0}"` : "";
+  const row = (value, title, sub = "", r = null) => `<div class="eat-item"${rateAttrs(r)}>
       <button type="button" class="eat-row" role="radio" aria-checked="${value === cur}" data-eat-pick="${esc(value)}" ${disabled}>
-        <span class="eat-name">${esc(title)}</span>${sub ? `<span class="eat-sub">${esc(sub)}</span>` : ""}</button>
+        <span class="eat-name">${esc(title)}</span>${sub || rated(r) ? `<span class="eat-sub">${rated(r) ? `<span class="eat-rating"></span>${sub ? `<span class="eat-dot"> · </span>` : ""}` : ""}${esc(sub)}</span>` : ""}</button>
       ${r && !/megaplex/i.test(r.name) ? `<a class="eat-info" href="${esc(infoUrl(r))}" target="_blank" rel="noopener" aria-label="${esc(r.name)} on Google Maps">Info</a>` : ""}
     </div>`;
   const groups = [
@@ -270,7 +273,8 @@ function renderEatList() {
   html += `<div class="eat-group">Not listed?</div>
     <button type="button" class="eat-row" role="radio" aria-checked="${isOther || S.eatOther === true}" data-eat-pick="${OTHER}" ${disabled}><span class="eat-name">Somewhere else…</span></button>
     <input type="text" class="eat-other" data-eat-other placeholder="Type the restaurant name" maxlength="80" value="${isOther ? esc(cur) : ""}" ${isOther || S.eatOther === true ? "" : "hidden"} ${disabled}>`;
-  list.innerHTML = html;
+  list.innerHTML = html + (S.config.googleMapsKey ? `<p class="eat-credit">Ratings from Google Maps</p>` : "");
+  watchRatings();
   $("eat-current").textContent = cur ? `Your pick: ${cur}` : "";
 }
 
@@ -355,6 +359,74 @@ function renderBallots() {
 function render() {
   renderStatus(); renderNotice(); renderResults(); renderWho(); renderBallots(); renderPick(); renderWhere(); renderTray();
   if (S.moviesMeta) $("updated").textContent = ` Movie list updated ${fmtDate(S.moviesMeta.generatedAt, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.`;
+}
+
+// ---------------- Google ratings (only when a Google Maps key is set up) ----------------
+// Ratings are fetched live and kept in memory for this visit only (Google doesn't allow storing them).
+const ratings = new Map();
+let placesLib = null, ratingQueue = [], ratingBusy = 0, ratingObserver = null;
+
+function loadPlaces() {
+  placesLib ||= new Promise((resolve, reject) => {
+    window.__fmnMapsReady = () => google.maps.importLibrary("places").then(resolve, reject);
+    const el = document.createElement("script");
+    el.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(S.config.googleMapsKey)}&v=weekly&loading=async&callback=__fmnMapsReady`;
+    el.async = true;
+    el.onerror = () => reject(new Error("Google Maps didn't load"));
+    document.head.append(el);
+  });
+  return placesLib;
+}
+
+async function fetchRating(item) {
+  const key = item.dataset.rk;
+  if (ratings.has(key)) return ratings.get(key);
+  const { Place } = await loadPlaces();
+  const req = { textQuery: item.dataset.q, fields: ["rating", "userRatingCount", "googleMapsURI"], maxResultCount: 1 };
+  const lat = Number(item.dataset.lat), lng = Number(item.dataset.lon);
+  if (lat && lng) req.locationBias = { center: { lat, lng }, radius: item.dataset.near === "1" ? 300 : 8000 };
+  const { places } = await Place.searchByText(req);
+  const p = places?.[0];
+  const r = p ? { rating: p.rating ?? null, count: p.userRatingCount || 0, url: p.googleMapsURI || null } : null;
+  ratings.set(key, r);
+  return r;
+}
+
+function paintRating(item, r) {
+  const el = item.querySelector(".eat-rating");
+  if (el) {
+    el.textContent = r?.rating != null ? `★ ${r.rating.toFixed(1)} (${r.count.toLocaleString("en-US")})` : "";
+    el.title = r?.rating != null ? `${r.rating.toFixed(1)} stars from ${r.count.toLocaleString("en-US")} Google reviews` : "";
+  }
+  const a = item.querySelector(".eat-info");
+  if (a && r?.url) a.href = r.url; // jump straight to the exact Google listing
+}
+
+function pumpRatings() {
+  while (ratingBusy < 2 && ratingQueue.length) {
+    const item = ratingQueue.shift();
+    if (!item.isConnected) continue;
+    ratingBusy++;
+    fetchRating(item).then((r) => paintRating(item, r), () => paintRating(item, null))
+      .finally(() => { ratingBusy--; pumpRatings(); });
+  }
+}
+
+function watchRatings() {
+  if (!S.config.googleMapsKey || !("IntersectionObserver" in window)) return;
+  ratingObserver?.disconnect();
+  ratingQueue = [];
+  const timers = new WeakMap();
+  ratingObserver = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      const item = en.target;
+      if (!en.isIntersecting) { clearTimeout(timers.get(item)); continue; }
+      if (ratings.has(item.dataset.rk)) { paintRating(item, ratings.get(item.dataset.rk)); ratingObserver.unobserve(item); continue; }
+      // Only rows that stay on screen for a moment are looked up, so fast scrolling costs nothing.
+      timers.set(item, setTimeout(() => { ratingObserver.unobserve(item); ratingQueue.push(item); pumpRatings(); }, 600));
+    }
+  }, { threshold: 0.6 });
+  document.querySelectorAll("#eat-list .eat-item[data-rk]").forEach((el) => ratingObserver.observe(el));
 }
 
 // ---------------- events ----------------
