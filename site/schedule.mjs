@@ -113,19 +113,26 @@ export function tally(votes, theaterOrder = []) {
     .sort((a, b) => b.votes - a.votes || theaterOrder.indexOf(a.id) - theaterOrder.indexOf(b.id));
   const theater = theaterRank[0]?.id || null;
 
+  // Dinner: each person ranks up to 3 places near the winning theater (3/2/1 points).
+  // Older ballots hold a single name instead of a list; that counts as a 1st pick.
   const rest = new Map();
   for (const v of votes) {
-    const name = theater && v.restaurants?.[theater];
-    if (!name) continue;
-    const k = name.trim().toLowerCase();
-    const e = rest.get(k) || { name: name.trim(), votes: 0 };
-    e.votes += 1;
-    rest.set(k, e);
+    const picks = theater ? [].concat(v.restaurants?.[theater] || []) : [];
+    picks.slice(0, 3).forEach((name, i) => {
+      const k = String(name).trim().toLowerCase();
+      if (!k) return;
+      const e = rest.get(k) || { name: String(name).trim(), points: 0, firsts: 0, votes: 0, voters: [] };
+      e.points += 3 - i;
+      e.votes += 1;
+      if (i === 0) e.firsts += 1;
+      e.voters.push(v.name);
+      rest.set(k, e);
+    });
   }
-  const restaurantRank = [...rest.values()].sort((a, b) => b.votes - a.votes);
+  const restaurantRank = [...rest.values()].sort((a, b) => b.points - a.points || b.firsts - a.firsts);
   const top = movieRank[0];
   const movieTie = top ? movieRank.filter((m) => m.points === top.points && m.firsts === top.firsts).map((m) => m.title) : [];
-  const restaurantTie = restaurantRank.filter((r) => r.votes === restaurantRank[0].votes).map((r) => r.name);
+  const restaurantTie = restaurantRank.filter((r) => r.points === restaurantRank[0].points && r.firsts === restaurantRank[0].firsts).map((r) => r.name);
   return {
     voters: votes.map((v) => v.name),
     movie: movieRank[0] || null,

@@ -91,7 +91,8 @@ function loadDraft() {
   const d = S.me && store.get(draftKey());
   S.ranks = d?.ranks || [];
   S.theater = d?.theater || null;
-  S.eat = d?.eat || {};
+  S.eat = {};
+  for (const [k, v] of Object.entries(d?.eat || {})) S.eat[k] = [].concat(v || []).slice(0, 3);
   S.sent = !!d?.sent;
 }
 function saveDraft(sent = false) {
@@ -275,10 +276,8 @@ function renderEatList() {
   const list = $("eat-list");
   if (!list || !S.theater) return;
   const disabled = S.poll.status === "open" && S.me ? "" : "disabled";
-  const cur = S.eat[S.theater] || "";
+  const picks = S.eat[S.theater] || [];
   const { favs, near } = eatOptions(S.theater);
-  const all = [...favs, ...near];
-  const isOther = cur && !all.some((r) => r.name === cur);
   const q = (S.eatSearch || "").trim().toLowerCase();
   const chip = S.eatCuisine || "";
   const match = (r) => (!chip || inCuisine(r, chip)) &&
@@ -292,11 +291,15 @@ function renderEatList() {
   const tpos = S.nearby?.theaters?.[S.theater] || {};
   const rated = (r) => S.config.googleMapsKey && r && !/megaplex/i.test(r.name);
   const rateAttrs = (r) => rated(r) ? ` data-rk="${esc(S.theater + "|" + r.name)}" data-q="${esc(r.address ? `${r.name}, ${r.address}, UT` : `${r.name}, ${city}`)}" data-lat="${r.lat ?? tpos.lat ?? ""}" data-lon="${r.lon ?? tpos.lon ?? ""}" data-near="${r.lat ? 1 : 0}"` : "";
-  const row = (value, title, sub = "", r = null) => `<div class="eat-item"${rateAttrs(r)}>
-      <button type="button" class="eat-row" role="radio" aria-checked="${value === cur}" data-eat-pick="${esc(value)}" ${disabled}>
-        <span class="eat-name">${esc(title)}</span>${sub || rated(r) ? `<span class="eat-sub">${rated(r) ? `<span class="eat-rating"></span>${sub ? `<span class="eat-dot"> · </span>` : ""}` : ""}${esc(sub)}</span>` : ""}</button>
+  const row = (value, title, sub = "", r = null) => {
+    const n = value ? picks.indexOf(value) + 1 : 0;
+    const on = value ? n > 0 : !picks.length;
+    return `<div class="eat-item"${rateAttrs(r)}>
+      <button type="button" class="eat-row" aria-pressed="${on}" data-eat-pick="${esc(value)}" ${disabled}>
+        ${value ? `<span class="eat-rank" aria-hidden="true">${n || ""}</span>` : ""}<span class="eat-text"><span class="eat-name">${esc(title)}${n ? `<span class="sr-only">, your pick number ${n}</span>` : ""}</span>${sub || rated(r) ? `<span class="eat-sub">${rated(r) ? `<span class="eat-rating"></span>${sub ? `<span class="eat-dot"> · </span>` : ""}` : ""}${esc(sub)}</span>` : ""}</span></button>
       ${r && !/megaplex/i.test(r.name) ? `<a class="eat-info" href="${esc(infoUrl(r))}" target="_blank" rel="noopener" aria-label="${esc(r.name)} on Google Maps">Info</a>` : ""}
     </div>`;
+  };
   const groups = [
     ["Family favorites", favs],
     ["Within 1 mile", near.filter((r) => r.miles <= 1)],
@@ -312,11 +315,38 @@ function renderEatList() {
   }
   if (filtering && !html) html = `<p class="hint eat-none">No ${esc(chip ? chip.toLowerCase() + " " : "")}places${q ? ` match “${esc(S.eatSearch)}”` : ""}.</p>`;
   html += `<div class="eat-group">Not listed?</div>
-    <button type="button" class="eat-row" role="radio" aria-checked="${isOther || S.eatOther === true}" data-eat-pick="${OTHER}" ${disabled}><span class="eat-name">Somewhere else…</span></button>
-    <input type="text" class="eat-other" data-eat-other placeholder="Type the restaurant name" maxlength="80" value="${isOther ? esc(cur) : ""}" ${isOther || S.eatOther === true ? "" : "hidden"} ${disabled}>`;
+    <button type="button" class="eat-row" aria-expanded="${S.eatOther === true}" data-eat-pick="${OTHER}" ${disabled}><span class="eat-text"><span class="eat-name">Somewhere else…</span></span></button>
+    <form class="eat-other-row" data-eat-other-form ${S.eatOther === true ? "" : "hidden"}>
+      <input type="text" class="eat-other" data-eat-other placeholder="Type the restaurant name" maxlength="80" aria-label="Restaurant name" value="${esc(S.eatOtherText || "")}" ${disabled}>
+      <button type="submit" class="chip" ${disabled}>Add</button>
+    </form>`;
   list.innerHTML = html + (S.config.googleMapsKey ? `<p class="eat-credit">Ratings from Google Maps</p>` : "");
   watchRatings();
-  $("eat-current").textContent = cur ? `Your pick: ${cur}` : "";
+  renderEatPicks();
+}
+
+// "Your picks" line above the list: 1. X  2. Y  3. Z, each removable.
+function renderEatPicks() {
+  const el = $("eat-current");
+  if (!el) return;
+  const picks = S.eat[S.theater] || [];
+  const can = S.poll.status === "open" && S.me;
+  el.innerHTML = picks.length
+    ? `<span class="eat-picks-label">Your top ${picks.length === 1 ? "pick" : picks.length}:</span> ` + picks.map((p, i) =>
+      `<span class="eat-pick"><b>${i + 1}</b> ${esc(p)}${can ? ` <button type="button" class="eat-x" data-eat-remove="${i}" aria-label="Remove ${esc(p)}">×</button>` : ""}</span>`).join("")
+    : `<span class="hint">Tap up to 3 places, in order: 1st, 2nd, 3rd.</span>`;
+}
+
+function toggleEat(name) {
+  if (S.poll.status !== "open" || !S.me || !S.theater) return;
+  const picks = (S.eat[S.theater] ||= []);
+  const i = picks.findIndex((p) => p.toLowerCase() === name.toLowerCase());
+  if (i >= 0) picks.splice(i, 1);
+  else if (picks.length < 3) picks.push(name);
+  else { S.info = null; S.error = "You already have 3 places. Tap one to remove it first."; renderNotice(); return; }
+  if (!picks.length) delete S.eat[S.theater];
+  S.error = null; renderNotice();
+  saveDraft(S.sent); renderEatList();
 }
 
 function renderTray() {
@@ -366,6 +396,8 @@ function renderResults() {
       </dl>
       <b>Movie standings</b> <span class="hint">(1st = 3 pts, 2nd = 2, 3rd = 1)</span>
       <ol class="standings">${res.movieRank.slice(0, 5).map((r) => `<li><b>${esc(r.title)}</b>: ${r.points} ${r.points === 1 ? "pt" : "pts"} (${esc(r.voters.join(", "))})</li>`).join("")}</ol>
+      ${res.restaurantRank?.length ? `<b>Dinner standings</b> <span class="hint">(near ${esc(t?.name || "the theater")})</span>
+      <ol class="standings">${res.restaurantRank.slice(0, 5).map((r) => `<li><b>${esc(r.name)}</b>: ${r.points ?? r.votes} ${(r.points ?? r.votes) === 1 ? "pt" : "pts"}${r.voters ? ` (${esc(r.voters.join(", "))})` : ""}</li>`).join("")}</ol>` : ""}
       <p class="hint" style="margin-top:10px">Votes from: ${esc(res.voters.join(", "))}${res.theaterRank.length ? ` · Theater votes: ${res.theaterRank.map((x) => `${esc(theaterById(x.id)?.name || x.id)} ${x.votes}`).join(", ")}` : ""}</p>
     </div>
   </div>`;
@@ -373,7 +405,7 @@ function renderResults() {
 
 function ballotHtml(v) {
   const t = theaterById(v.theater);
-  const eat = (v.theater && v.restaurants?.[v.theater]) || "";
+  const eat = [].concat((v.theater && v.restaurants?.[v.theater]) || []).map((x, i, a) => a.length > 1 ? `${i + 1}. ${x}` : x).join(", ");
   return `<li class="ballot">
     <div class="ballot-name">${esc(v.name)}</div>
     <ol class="ballot-picks">${(v.movies || []).map((m) => `<li>${esc(movieById(m.id)?.title || m.title)}</li>`).join("")}</ol>
@@ -391,6 +423,7 @@ function renderBallots() {
     const live = tally(votes, S.config.theaters.map((t) => t.id));
     if (live.movieTie.length) lead = `Tied for the lead: ${live.movieTie.join(" and ")}`;
     else if (live.movie) lead = `Leading so far: ${movieById(live.movie.id)?.title || live.movie.title} (${live.movie.points} ${live.movie.points === 1 ? "pt" : "pts"})`;
+    if (live.restaurant && lead) lead += live.restaurantTie.length ? ` · Dinner tied: ${live.restaurantTie.join(" and ")}` : ` · Dinner: ${live.restaurant.name} (${live.restaurant.points} ${live.restaurant.points === 1 ? "pt" : "pts"})`;
   }
   el.innerHTML = `<h2>${S.poll.status === "open" ? "Votes so far" : "Everyone's votes"}</h2>
     ${lead ? `<p class="hint">${esc(lead)}</p>` : ""}
@@ -499,14 +532,15 @@ document.addEventListener("click", async (e) => {
   const eat = e.target.closest("[data-eat-pick]");
   if (eat && S.theater) {
     const v = eat.dataset.eatPick;
-    S.eatOther = v === OTHER;
-    if (v === OTHER) delete S.eat[S.theater];
-    else if (v) S.eat[S.theater] = v;
-    else delete S.eat[S.theater];
-    saveDraft(S.sent); renderEatList();
-    if (v === OTHER) document.querySelector("[data-eat-other]")?.focus();
+    if (v === OTHER) {
+      S.eatOther = !S.eatOther; renderEatList();
+      if (S.eatOther) document.querySelector("[data-eat-other]")?.focus();
+    } else if (v) toggleEat(v);
+    else { delete S.eat[S.theater]; saveDraft(S.sent); renderEatList(); }
     return;
   }
+  const rm = e.target.closest("[data-eat-remove]");
+  if (rm && S.theater) { const p = S.eat[S.theater]?.[Number(rm.dataset.eatRemove)]; if (p) toggleEat(p); return; }
   if (e.target.id === "submit") await submit();
 });
 document.addEventListener("keydown", (e) => {
@@ -520,14 +554,19 @@ document.addEventListener("change", (e) => {
     $("eat-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 });
+document.addEventListener("submit", (e) => {
+  if (!e.target.matches("[data-eat-other-form]")) return;
+  e.preventDefault();
+  const v = e.target.querySelector("[data-eat-other]").value.trim();
+  if (v && !(S.eat[S.theater] || []).some((p) => p.toLowerCase() === v.toLowerCase())) {
+    const before = (S.eat[S.theater] || []).length;
+    S.eatOtherText = ""; toggleEat(v);
+    if ((S.eat[S.theater] || []).length === before) S.eatOtherText = v; // full: keep what they typed
+  }
+});
 document.addEventListener("input", (e) => {
   if (e.target.id === "eat-search") { S.eatSearch = e.target.value; renderEatList(); return; }
-  if (e.target.matches("[data-eat-other]") && S.theater) {
-    const v = e.target.value.trim();
-    if (v) S.eat[S.theater] = v; else delete S.eat[S.theater];
-    $("eat-current").textContent = v ? `Your pick: ${v}` : "";
-    saveDraft(S.sent);
-  }
+  if (e.target.matches("[data-eat-other]")) { S.eatOtherText = e.target.value; return; }
 });
 
 async function submit() {
@@ -535,7 +574,7 @@ async function submit() {
   btn.disabled = true;
   S.error = S.info = null;
   try {
-    S.poll = await sendVote({ name: S.me, movies: S.ranks, theater: S.theater, restaurants: S.theater && S.eat[S.theater] ? { [S.theater]: S.eat[S.theater] } : {} });
+    S.poll = await sendVote({ name: S.me, movies: S.ranks, theater: S.theater, restaurants: S.theater && S.eat[S.theater]?.length ? { [S.theater]: S.eat[S.theater] } : {} });
     saveDraft(true);
     S.info = `Got it, ${S.me}! You can change your vote until voting closes ${fmtDate(S.poll.closesAt, { weekday: "short", hour: "numeric", minute: "2-digit" })}.`;
   } catch (err) {

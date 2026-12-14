@@ -44,6 +44,18 @@ test("tally ranks movies 3/2/1 and picks dinner for winning theater", () => {
   assert.equal(r.restaurant.name, "Kneaders");
   assert.equal(r.restaurant.votes, 2);
   assert.deepEqual(r.movieTie, []);
+  // Ranked dinner: 3/2/1 points, only picks for the winning theater count.
+  const d = tally([
+    { name: "Blake", movies: [A], theater: "daybreak", restaurants: { daybreak: ["Cafe Rio", "Kneaders", "Tio's"] } },
+    { name: "Mindy", movies: [A], theater: "daybreak", restaurants: { daybreak: ["Kneaders", "Tio's"] } },
+    { name: "Doug", movies: [A], theater: "daybreak", restaurants: { daybreak: ["tio's"] } },
+  ], ["daybreak"]);
+  // Tio's 1 + 2 + 3 = 6, Kneaders 2 + 3 = 5, Cafe Rio 3. Names match regardless of case.
+  assert.equal(d.restaurant.name, "Tio's");
+  assert.equal(d.restaurant.points, 6);
+  assert.deepEqual(d.restaurantRank.map((x) => x.points), [6, 5, 3]);
+  assert.deepEqual(d.restaurantTie, []);
+
   const t = tally([{ name: "Blake", movies: [A, B] }, { name: "Mindy", movies: [B, A] }]);
   assert.deepEqual(t.movieTie.sort(), ["A", "B"]);
 });
@@ -75,6 +87,12 @@ test("vote API enforces the 48-hour window, family list and code", async () => {
   assert.equal(r.statusCode, 400);
   r = await h(req("PUT", "/poll/2027-02/vote", { ...vote, movies: [1, 2, 3, 4].map((id) => ({ id, title: "x" })) }));
   assert.equal(r.statusCode, 400);
+  r = await h(req("PUT", "/poll/2027-02/vote", { ...vote, restaurants: { daybreak: ["a", "b", "c", "d"] } }));
+  assert.equal(r.statusCode, 400, "at most 3 restaurants");
+  r = await h(req("PUT", "/poll/2027-02/vote", { ...vote, name: "Mindy", restaurants: { daybreak: ["Tio's", "Kneaders"] } }));
+  assert.equal(r.statusCode, 200, "ranked restaurant list");
+  assert.deepEqual(store.data["2027-02"].Mindy.restaurants, { daybreak: ["Tio's", "Kneaders"] });
+  delete store.data["2027-02"].Mindy;
   r = await h(req("PUT", "/poll/2027-02/vote", vote));
   assert.equal(r.statusCode, 200);
   let body = JSON.parse(r.body);

@@ -77,8 +77,14 @@ function validate(b) {
   const restaurants = {};
   for (const [k, v] of Object.entries(b.restaurants || {})) {
     if (!THEATER_IDS.includes(k)) continue;
-    const s = String(v || "").trim().slice(0, 80);
-    if (s) restaurants[k] = s;
+    // Up to 3 ranked places (a single name is also accepted).
+    const list = [];
+    for (const x of [].concat(v || [])) {
+      const s = String(x || "").trim().slice(0, 80);
+      if (s && !list.some((y) => y.toLowerCase() === s.toLowerCase())) list.push(s);
+    }
+    if (list.length > 3) return { error: "Pick at most 3 restaurants." };
+    if (list.length) restaurants[k] = list;
   }
   return { name: b.name, movies: clean, theater: b.theater || null, restaurants };
 }
