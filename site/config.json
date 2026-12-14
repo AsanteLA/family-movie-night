@@ -4,7 +4,7 @@
   "organizer": "Mom",
   "timeZone": "America/Denver",
 
-  "apiUrl": "",
+  "apiUrl": "https://52ht6r577h.execute-api.us-east-2.amazonaws.com",
 
   "schedule": {
     "movieNightWeekday": 6,
