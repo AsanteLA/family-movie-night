@@ -9,7 +9,9 @@ const now = new Date();
 const poll = currentPoll(now, config.schedule, config.timeZone);
 const { lookbackDays = 60, region = "US", maxMovies = 40 } = config.movies || {};
 const from = addDays(poll.date, -lookbackDays);
-const to = poll.date;
+// Only movies already in theaters: up to today (or movie night, if that comes first).
+const today = localDate(now, config.timeZone);
+const to = today < poll.date ? today : poll.date;
 
 mkdirSync(outDir, { recursive: true });
 const write = (name, data) => writeFileSync(`${outDir}/${name}`, JSON.stringify(data, null, 1));
@@ -38,7 +40,8 @@ function usRelease(details) {
   const theatrical = (us?.release_dates || [])
     .filter((d) => d.type === 2 || d.type === 3)
     .sort((a, b) => a.release_date.localeCompare(b.release_date));
-  const cert = (us?.release_dates || []).map((d) => d.certification).find(Boolean) || "";
+  // Prefer the theatrical rating (PG-13 etc.), else any US rating TMDB has.
+  const cert = [...theatrical, ...(us?.release_dates || [])].map((d) => d.certification?.trim()).find(Boolean) || "";
   return { date: theatrical[0]?.release_date?.slice(0, 10) || details.release_date, certification: cert };
 }
 
@@ -133,6 +136,8 @@ if (!TMDB_KEY) {
 const movies = await buildMovies();
 write("movies.json", { generatedAt: now.toISOString(), poll, from, to, movies });
 console.log(`movies.json: ${movies.length} movies released ${from} to ${to}`);
+const unrated = movies.filter((m) => !m.rating);
+console.log(`Ratings: ${movies.length - unrated.length} rated, ${unrated.length} not rated${unrated.length ? ` (${unrated.map((m) => m.title).join(", ")})` : ""}`);
 
 try {
   const showtimes = await buildShowtimes();

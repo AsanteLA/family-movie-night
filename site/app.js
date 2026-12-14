@@ -145,8 +145,6 @@ const FILTERS = [
   ["kids", "G & PG"],
   ["pg13", "PG-13"],
   ["r", "R"],
-  ["out", "Out now"],
-  ["soon", "Opening soon"],
   ["megaplex", "Showing at Megaplex"],
 ];
 function passes(m, today) {
@@ -154,8 +152,6 @@ function passes(m, today) {
     case "kids": return ["G", "PG"].includes(m.rating);
     case "pg13": return m.rating === "PG-13";
     case "r": return m.rating === "R";
-    case "out": return m.releaseDate <= today;
-    case "soon": return m.releaseDate > today;
     case "megaplex": return playingAnywhere(m);
     default: return true;
   }
@@ -170,15 +166,15 @@ function renderPick() {
     `<button type="button" class="chip" aria-pressed="${S.filter === k}" data-filter="${k}">${label}</button>`).join("");
 
   const today = localDate(new Date(), tz());
-  const list = S.movies.filter((m) => passes(m, today));
+  // Only movies already in theaters.
+  const list = S.movies.filter((m) => m.releaseDate <= today && passes(m, today));
   const canVote = S.poll.status === "open" && S.me;
   if (!list.length) { $("grid").innerHTML = `<p class="empty">No movies match that filter.</p>`; return; }
   const card = (m) => {
     const r = S.ranks.findIndex((x) => x.id === m.id);
     const tags = [];
-    if (m.releaseDate > today) tags.push(`<span class="tag soon">Opens ${esc(fmtDay(m.releaseDate, { month: "short", day: "numeric" }))}</span>`);
-    else if (m.releaseDate >= addDays(today, -14)) tags.push(`<span class="tag new">New</span>`);
-    const facts = [m.rating, m.runtime ? `${Math.floor(m.runtime / 60)}h ${m.runtime % 60}m` : null, m.score ? `★ ${m.score}` : null].filter(Boolean).join(" · ");
+    if (m.releaseDate >= addDays(today, -14)) tags.push(`<span class="tag new">New</span>`);
+    const facts = [m.runtime ? `${Math.floor(m.runtime / 60)}h ${m.runtime % 60}m` : null, m.score ? `★ ${m.score}` : null].filter(Boolean).join(" · ");
     const label = `${m.title}${r >= 0 ? `, your pick number ${r + 1}` : ""}`;
     return `<div class="card ${r >= 0 ? "ranked" : ""} ${canVote ? "" : "disabled"}" data-id="${m.id}" ${canVote ? `role="button" tabindex="0" aria-pressed="${r >= 0}" aria-label="${esc(label)}"` : ""} title="${esc(m.overview)}">
       <div class="poster-wrap">
@@ -188,7 +184,7 @@ function renderPick() {
       </div>
       <div class="meta">
         <span class="t">${esc(m.title)}</span>
-        <span class="s">${esc(facts)}</span>
+        <span class="s"><span class="mpaa${m.rating ? "" : " nr"}" title="${m.rating ? `Rated ${esc(m.rating)}` : "Not rated yet"}">${esc(m.rating || "NR")}</span>${facts ? ` ${esc(facts)}` : ""}</span>
         <span class="s">${esc(m.genres?.slice(0, 2).join(", ") || "")}</span>
         ${playingAnywhere(m) ? `<span class="s playing">Showing at Megaplex</span>` : ""}
         <span class="links">
@@ -198,7 +194,7 @@ function renderPick() {
       </div>
     </div>`;
   };
-  const shelves = [["Out now", list.filter((m) => m.releaseDate <= today)], ["Opening soon", list.filter((m) => m.releaseDate > today)]];
+  const shelves = [["Out now", list]];
   $("grid").innerHTML = shelves.filter(([, ms]) => ms.length).map(([name, ms]) =>
     `<div class="shelf"><h3 class="shelf-title">${name} <span class="count">${ms.length}</span></h3><div class="shelf-row">${ms.map(card).join("")}</div></div>`).join("");
 }

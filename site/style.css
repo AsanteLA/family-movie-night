@@ -245,3 +245,7 @@ h1 { text-transform: uppercase; letter-spacing: .04em; font-weight: 800; color: 
 .chips.small.eat-chips { margin: 10px 0 0; padding: 0 0 4px; }
 .eat-chips .chip-n { opacity: .6; font-weight: 400; margin-left: 2px; }
 .eat-chips .chip[aria-pressed="true"] .chip-n { opacity: .8; }
+
+/* Movie rating badge (PG-13, R ...) */
+.mpaa { display: inline-block; border: 1.5px solid var(--text, #f5efe6); color: var(--text, #f5efe6); border-radius: 4px; padding: 0 5px; margin-right: 4px; font-size: 11px; font-weight: 800; letter-spacing: .03em; line-height: 16px; vertical-align: 1px; }
+.mpaa.nr { opacity: .55; }
