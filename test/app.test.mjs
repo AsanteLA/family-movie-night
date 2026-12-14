@@ -81,6 +81,7 @@ test("vote API enforces the 48-hour window, family list and code", async () => {
   assert.equal(body.status, "open");
   assert.deepEqual(body.voters.map((v) => v.name), ["Blake"]);
   assert.equal(body.results, undefined, "no results while open");
+  assert.equal(body.votes[0].movies[0].title, "Ten", "votes are shown live");
 
   clock = new Date("2027-02-06T01:00:01Z");
   r = await h(req("PUT", "/poll/2027-02/vote", vote));

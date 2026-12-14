@@ -38,8 +38,8 @@ async function loadPoll() {
   const w = currentPoll(new Date(), S.config.schedule, S.config.timeZone);
   const status = params.get("demo") || pollStatus(w, new Date());
   const votes = store.get(`fmn-demo-votes-${w.month}`, []);
-  const out = { ...w, status, voters: votes.map((v) => ({ name: v.name, votedAt: v.votedAt })) };
-  if (status === "closed") { out.results = tally(votes, S.config.theaters.map((t) => t.id)); out.votes = votes; }
+  const out = { ...w, status, voters: votes.map((v) => ({ name: v.name, votedAt: v.votedAt })), votes };
+  if (status === "closed") out.results = tally(votes, S.config.theaters.map((t) => t.id));
   return out;
 }
 
@@ -289,8 +289,34 @@ function renderResults() {
   </div>`;
 }
 
+function ballotHtml(v) {
+  const t = theaterById(v.theater);
+  const eat = (v.theater && v.restaurants?.[v.theater]) || "";
+  return `<li class="ballot">
+    <div class="ballot-name">${esc(v.name)}</div>
+    <ol class="ballot-picks">${(v.movies || []).map((m) => `<li>${esc(movieById(m.id)?.title || m.title)}</li>`).join("")}</ol>
+    <div class="ballot-where">${t ? esc(t.name) : "No theater pick"}${eat ? ` · ${esc(eat)}` : ""}</div>
+  </li>`;
+}
+
+function renderBallots() {
+  const el = $("ballots");
+  const votes = [...(S.poll.votes || [])].sort((a, b) => S.config.family.indexOf(a.name) - S.config.family.indexOf(b.name));
+  el.hidden = !votes.length || S.poll.status === "upcoming";
+  if (el.hidden) return;
+  let lead = "";
+  if (S.poll.status === "open") {
+    const live = tally(votes, S.config.theaters.map((t) => t.id));
+    if (live.movieTie.length) lead = `Tied for the lead: ${live.movieTie.join(" and ")}`;
+    else if (live.movie) lead = `Leading so far: ${movieById(live.movie.id)?.title || live.movie.title} (${live.movie.points} ${live.movie.points === 1 ? "pt" : "pts"})`;
+  }
+  el.innerHTML = `<h2>${S.poll.status === "open" ? "Votes so far" : "Everyone's votes"}</h2>
+    ${lead ? `<p class="hint">${esc(lead)}</p>` : ""}
+    <ul class="ballots">${votes.map(ballotHtml).join("")}</ul>`;
+}
+
 function render() {
-  renderStatus(); renderNotice(); renderResults(); renderWho(); renderPick(); renderWhere(); renderTray();
+  renderStatus(); renderNotice(); renderResults(); renderWho(); renderBallots(); renderPick(); renderWhere(); renderTray();
   if (S.moviesMeta) $("updated").textContent = ` Movie list updated ${fmtDate(S.moviesMeta.generatedAt, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.`;
 }
 
@@ -375,8 +401,13 @@ async function start() {
   setInterval(async () => {
     const before = S.poll.status;
     renderStatus();
-    if (before !== pollStatus(S.poll, new Date()) && !params.get("demo")) {
-      try { S.poll = await loadPoll(); render(); } catch {}
+    if ((before === "open" || before !== pollStatus(S.poll, new Date())) && !params.get("demo")) {
+      try {
+        S.poll = await loadPoll();
+        // Same stage: refresh only the vote lists, so nobody's half-typed choice is redrawn.
+        if (S.poll.status === before) { renderStatus(); renderWho(); renderBallots(); }
+        else render();
+      } catch {}
     }
   }, 30000);
 }

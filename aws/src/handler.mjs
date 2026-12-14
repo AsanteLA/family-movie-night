@@ -18,11 +18,9 @@ export function makeHandler({ store, familyCode = process.env.FAMILY_CODE || "",
   async function describe(window) {
     const status = pollStatus(window, now());
     const votes = await store.list(window.month);
-    const out = { ...window, status, voters: votes.map((v) => ({ name: v.name, votedAt: v.votedAt })) };
-    if (status === "closed") {
-      out.results = tally(votes, THEATER_IDS);
-      out.votes = votes;
-    }
+    // Votes are shown live, so everyone can see each other's picks while voting is open.
+    const out = { ...window, status, voters: votes.map((v) => ({ name: v.name, votedAt: v.votedAt })), votes };
+    if (status === "closed") out.results = tally(votes, THEATER_IDS);
     return out;
   }
 
