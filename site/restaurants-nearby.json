@@ -1,0 +1,4507 @@
+{
+ "generatedAt": "2026-12-14T05:17:19.571Z",
+ "radiusMiles": 5,
+ "source": "OpenStreetMap contributors",
+ "theaters": {
+  "daybreak": {
+   "lat": 40.54985,
+   "lon": -112.02036,
+   "restaurants": [
+    {
+     "name": "Megaplex",
+     "miles": 0,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Moena Café",
+     "miles": 0,
+     "cuisine": "Hawaiian",
+     "fastFood": false
+    },
+    {
+     "name": "Hires Big H",
+     "miles": 0.1,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "J. Dawgs",
+     "miles": 0.1,
+     "cuisine": "Hot Dog",
+     "fastFood": true
+    },
+    {
+     "name": "Nomad Eatery",
+     "miles": 0.1,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Taste of Red Iguana",
+     "miles": 0.1,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Arby's",
+     "miles": 0.8,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Cafe Trang Bistro",
+     "miles": 0.8,
+     "cuisine": "Vietnamese",
+     "fastFood": false
+    },
+    {
+     "name": "Jersey Mike's Subs",
+     "miles": 0.8,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Karuwaa Nepali & Indian Cuisine",
+     "miles": 0.8,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Marco's Pizza",
+     "miles": 0.8,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "McDonald's",
+     "miles": 0.8,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Swig",
+     "miles": 0.8,
+     "cuisine": "Soda",
+     "fastFood": true
+    },
+    {
+     "name": "Costa Vida",
+     "miles": 0.9,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Domino's",
+     "miles": 0.9,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Maru Sushi and Donburi",
+     "miles": 0.9,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Maxwell's Pizza & Cheesesteaks",
+     "miles": 0.9,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Tio's",
+     "miles": 0.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Wendy's",
+     "miles": 0.9,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Wingstop",
+     "miles": 0.9,
+     "cuisine": "Wings",
+     "fastFood": true
+    },
+    {
+     "name": "Cupbop",
+     "miles": 1,
+     "cuisine": "Korean",
+     "fastFood": true
+    },
+    {
+     "name": "JCW's Hamburgers",
+     "miles": 1,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Porch",
+     "miles": 1,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "The Break Cafe",
+     "miles": 1,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Twisted Sugar",
+     "miles": 1,
+     "cuisine": "Soda",
+     "fastFood": true
+    },
+    {
+     "name": "Mo' Bettahs",
+     "miles": 1.1,
+     "cuisine": "Hawaiian",
+     "fastFood": true
+    },
+    {
+     "name": "Pizzeria 24",
+     "miles": 1.1,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Slim Chickens",
+     "miles": 1.1,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Taco Bell",
+     "miles": 1.1,
+     "cuisine": "Tex-Mex",
+     "fastFood": true
+    },
+    {
+     "name": "Tonyburgers",
+     "miles": 1.1,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Einstein Bros. Bagels",
+     "miles": 1.2,
+     "cuisine": "Bagel",
+     "fastFood": true
+    },
+    {
+     "name": "Just Burgers",
+     "miles": 1.2,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "La Fountain",
+     "miles": 1.2,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Liv Pure Acai",
+     "miles": 1.2,
+     "cuisine": "AçAí",
+     "fastFood": true
+    },
+    {
+     "name": "Mozz Artisan Pizza",
+     "miles": 1.2,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Panda Express",
+     "miles": 1.2,
+     "cuisine": "Chinese",
+     "fastFood": true
+    },
+    {
+     "name": "Sukihana",
+     "miles": 1.2,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "The Lake Break at Northshore",
+     "miles": 1.2,
+     "cuisine": "Seafood",
+     "fastFood": false
+    },
+    {
+     "name": "Slackwater",
+     "miles": 1.3,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Thirst",
+     "miles": 1.3,
+     "cuisine": "Pretzel",
+     "fastFood": true
+    },
+    {
+     "name": "Chubby's Cafe",
+     "miles": 1.5,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Juice It Up!",
+     "miles": 1.5,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Little Caesars",
+     "miles": 1.8,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Beto's",
+     "miles": 1.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Cubby's",
+     "miles": 1.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Del Taco",
+     "miles": 1.9,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Denny's",
+     "miles": 1.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Firehouse Subs",
+     "miles": 1.9,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Garage Grill",
+     "miles": 1.9,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Himalayan Kitchen",
+     "miles": 1.9,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Papa Murphy's",
+     "miles": 1.9,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Thai Better",
+     "miles": 1.9,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Toscano",
+     "miles": 1.9,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Buffalo Wild Wings",
+     "miles": 2,
+     "cuisine": "Wings",
+     "fastFood": false
+    },
+    {
+     "name": "Chick-fil-A",
+     "miles": 2,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "LongHorn Steakhouse",
+     "miles": 2,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "Olive Garden",
+     "miles": 2,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Texas Roadhouse",
+     "miles": 2,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "Village Inn",
+     "miles": 2,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Cafe Zupas",
+     "miles": 2.1,
+     "cuisine": "American",
+     "fastFood": true
+    },
+    {
+     "name": "Dunkin'",
+     "miles": 2.1,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Jack in the Box",
+     "miles": 2.1,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Noodles & Company",
+     "miles": 2.1,
+     "cuisine": "Pasta",
+     "fastFood": false
+    },
+    {
+     "name": "Ombu",
+     "miles": 2.1,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Protein Foundry",
+     "miles": 2.1,
+     "cuisine": "Health Food",
+     "fastFood": false
+    },
+    {
+     "name": "Raising Cane's",
+     "miles": 2.1,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "The Habit Burger Grill",
+     "miles": 2.1,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Warrens",
+     "miles": 2.1,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Wild Rose",
+     "miles": 2.1,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Zao Modern Asian Cafe",
+     "miles": 2.1,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Blue Fish Sushi Bar",
+     "miles": 2.2,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Cafe Rio",
+     "miles": 2.2,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Jamba",
+     "miles": 2.2,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Kenny J's BBQ",
+     "miles": 2.2,
+     "cuisine": "Barbecue",
+     "fastFood": false
+    },
+    {
+     "name": "Mooyah",
+     "miles": 2.2,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Mountain Mike's",
+     "miles": 2.2,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Myubg Tang Hotdog",
+     "miles": 2.2,
+     "cuisine": "Hot Dog",
+     "fastFood": true
+    },
+    {
+     "name": "Pizzaria Limone",
+     "miles": 2.2,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Red Robin",
+     "miles": 2.2,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Rooster's Popcorn",
+     "miles": 2.2,
+     "cuisine": "",
+     "fastFood": true
+    },
+    {
+     "name": "Sweet Churros",
+     "miles": 2.2,
+     "cuisine": "",
+     "fastFood": true
+    },
+    {
+     "name": "The Angry Korean",
+     "miles": 2.2,
+     "cuisine": "Korean",
+     "fastFood": false
+    },
+    {
+     "name": "Wing Nutz",
+     "miles": 2.2,
+     "cuisine": "Chicken",
+     "fastFood": false
+    },
+    {
+     "name": "Los Tapatios Tacos",
+     "miles": 2.3,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Roxberry Juice Co.",
+     "miles": 2.3,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Chipotle",
+     "miles": 2.4,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Great Harvest Bread Company",
+     "miles": 2.4,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "La Hacienda",
+     "miles": 2.4,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Sergios Pizza",
+     "miles": 2.4,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Arctic Circle",
+     "miles": 2.5,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "China Chefs",
+     "miles": 2.5,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Pizza Hut",
+     "miles": 2.5,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Burger King",
+     "miles": 2.6,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Beehive Pizza Co.",
+     "miles": 2.7,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Black Bear Diner",
+     "miles": 2.7,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Chunga's",
+     "miles": 2.7,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Culver's",
+     "miles": 2.7,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Five Guys",
+     "miles": 2.7,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "In-N-Out Burger",
+     "miles": 2.7,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "J&C House",
+     "miles": 2.7,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Jimmy John's",
+     "miles": 2.7,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Los Aribertos Mexican Food",
+     "miles": 2.7,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "The Salty Pineapple",
+     "miles": 2.7,
+     "cuisine": "Hawaiian",
+     "fastFood": false
+    },
+    {
+     "name": "Gold Fish Asian Bistro Sushi",
+     "miles": 2.8,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Gura's Spice House",
+     "miles": 2.8,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Lucky Thai",
+     "miles": 2.8,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Murphy's Cafe 126",
+     "miles": 2.8,
+     "cuisine": "Grill",
+     "fastFood": false
+    },
+    {
+     "name": "Roxberry Juice",
+     "miles": 2.8,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Subway",
+     "miles": 2.8,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Carl's Jr.",
+     "miles": 2.9,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "KFC",
+     "miles": 2.9,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Popeyes",
+     "miles": 2.9,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Santorini's Greek Grill",
+     "miles": 2.9,
+     "cuisine": "Greek",
+     "fastFood": false
+    },
+    {
+     "name": "Sodalicious",
+     "miles": 2.9,
+     "cuisine": "",
+     "fastFood": true
+    },
+    {
+     "name": "Aubergine Kitchen",
+     "miles": 3,
+     "cuisine": "Salad",
+     "fastFood": false
+    },
+    {
+     "name": "Capriotti's Sandwich shop",
+     "miles": 3,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "ICHI Japan Express",
+     "miles": 3,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Kona Grill",
+     "miles": 3,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "MOD Pizza",
+     "miles": 3,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Pepper Lunch",
+     "miles": 3,
+     "cuisine": "Teppanyaki",
+     "fastFood": true
+    },
+    {
+     "name": "Saffron Valley",
+     "miles": 3,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Silverlake Ramen",
+     "miles": 3,
+     "cuisine": "Ramen",
+     "fastFood": false
+    },
+    {
+     "name": "Sonic",
+     "miles": 3,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Stack 571 Burgers",
+     "miles": 3,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Toastique",
+     "miles": 3,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Via313 Pizza",
+     "miles": 3,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Dirty Bird Fried Chxx",
+     "miles": 3.1,
+     "cuisine": "Chicken",
+     "fastFood": false
+    },
+    {
+     "name": "Houston Hot Chicken",
+     "miles": 3.1,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "North Italia",
+     "miles": 3.1,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Panera Bread",
+     "miles": 3.1,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "R&R Barbeque",
+     "miles": 3.1,
+     "cuisine": "Barbecue",
+     "fastFood": false
+    },
+    {
+     "name": "Tropical Smoothie Cafe",
+     "miles": 3.1,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Zao Asian Cafe",
+     "miles": 3.1,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Zupas",
+     "miles": 3.1,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Apollo Burger",
+     "miles": 3.3,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Dave's Hot Chicken",
+     "miles": 3.3,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Freddy's",
+     "miles": 3.3,
+     "cuisine": "Ice Cream",
+     "fastFood": true
+    },
+    {
+     "name": "The Big Mango",
+     "miles": 3.3,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Bep Viet Kitchen",
+     "miles": 3.5,
+     "cuisine": "Vietnamese",
+     "fastFood": false
+    },
+    {
+     "name": "Chili's",
+     "miles": 3.5,
+     "cuisine": "Tex-Mex",
+     "fastFood": false
+    },
+    {
+     "name": "Fortune Cookie",
+     "miles": 3.5,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Salsa Leedos",
+     "miles": 3.5,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Winger's",
+     "miles": 3.5,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "La Frontera",
+     "miles": 3.6,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "The Original Pancake House",
+     "miles": 3.6,
+     "cuisine": "Breakfast",
+     "fastFood": false
+    },
+    {
+     "name": "Coronado Subs",
+     "miles": 3.7,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Thai Basil",
+     "miles": 3.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Taco Time",
+     "miles": 4.1,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Big Tortas",
+     "miles": 4.2,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Fiiz Drinks",
+     "miles": 4.2,
+     "cuisine": "Soda",
+     "fastFood": false
+    },
+    {
+     "name": "Astro Burger",
+     "miles": 4.3,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Donut Star Cafe",
+     "miles": 4.3,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Mi Ranchito Mexican Restaurant",
+     "miles": 4.3,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Mirazur Parrilla Colombiana",
+     "miles": 4.3,
+     "cuisine": "Colombian",
+     "fastFood": false
+    },
+    {
+     "name": "Sri Annapoorani",
+     "miles": 4.3,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Tacos 1905",
+     "miles": 4.3,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "DP Cheesesteaks",
+     "miles": 4.4,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Mochinut",
+     "miles": 4.4,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Nielsen's Frozen Custard",
+     "miles": 4.4,
+     "cuisine": "American",
+     "fastFood": true
+    },
+    {
+     "name": "Oh Mai Sandwich Kitchen",
+     "miles": 4.4,
+     "cuisine": "Vietnamese",
+     "fastFood": true
+    },
+    {
+     "name": "The Pie Pizzeria",
+     "miles": 4.4,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Crazy D's Hot Chicken",
+     "miles": 4.5,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "El Morelense",
+     "miles": 4.5,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Rio Acai",
+     "miles": 4.5,
+     "cuisine": "AçAí",
+     "fastFood": true
+    },
+    {
+     "name": "A&W",
+     "miles": 4.6,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Golden Tree",
+     "miles": 4.6,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Kneaders",
+     "miles": 4.6,
+     "cuisine": "Sandwich",
+     "fastFood": false
+    },
+    {
+     "name": "Papa Murphey's Pizza",
+     "miles": 4.6,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Applebee's",
+     "miles": 4.7,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Bombay House",
+     "miles": 4.7,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "El Pollo Loco",
+     "miles": 4.7,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Rancheritos",
+     "miles": 4.7,
+     "cuisine": "Tex-Mex",
+     "fastFood": true
+    },
+    {
+     "name": "Café Zupas",
+     "miles": 4.8,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Gualberto's",
+     "miles": 4.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Jim's",
+     "miles": 4.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Lolo's Hawaiian",
+     "miles": 4.8,
+     "cuisine": "Hawaiian",
+     "fastFood": false
+    },
+    {
+     "name": "Sakana Sushi Bar",
+     "miles": 4.8,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Waffle Love",
+     "miles": 4.8,
+     "cuisine": "Waffle",
+     "fastFood": true
+    },
+    {
+     "name": "Papa John's",
+     "miles": 4.9,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Pho 9",
+     "miles": 4.9,
+     "cuisine": "Korean",
+     "fastFood": false
+    },
+    {
+     "name": "Salt City Tacos",
+     "miles": 4.9,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Wingers",
+     "miles": 4.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "El Padrino Kitchen",
+     "miles": 5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Flavors of India",
+     "miles": 5,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "La Puente",
+     "miles": 5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Nagoya",
+     "miles": 5,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "V Burger",
+     "miles": 5,
+     "cuisine": "Venezuelan",
+     "fastFood": false
+    }
+   ]
+  },
+  "jordan-commons": {
+   "lat": 40.5818193,
+   "lon": -111.8899529,
+   "restaurants": [
+    {
+     "name": "Ascent Kitchen",
+     "miles": 0.4,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Subway",
+     "miles": 0.4,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Arby's",
+     "miles": 0.5,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Crisp & Green",
+     "miles": 0.5,
+     "cuisine": "Salad",
+     "fastFood": false
+    },
+    {
+     "name": "Mooyah",
+     "miles": 0.5,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Schlotzsky's",
+     "miles": 0.5,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Sizzler",
+     "miles": 0.5,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "So Grill Korean BBQ and Sushi",
+     "miles": 0.5,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Zimbu",
+     "miles": 0.5,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Benchitos",
+     "miles": 0.8,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Ying's Thai-Sushi",
+     "miles": 0.8,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Body By Nutrition",
+     "miles": 0.9,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Buono Ristorante",
+     "miles": 0.9,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Dollie's Soup & Salad",
+     "miles": 0.9,
+     "cuisine": "Salad",
+     "fastFood": false
+    },
+    {
+     "name": "El Puerto",
+     "miles": 0.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "El Sazon Catracho",
+     "miles": 0.9,
+     "cuisine": "Honduran",
+     "fastFood": false
+    },
+    {
+     "name": "Fortune Cuisine",
+     "miles": 0.9,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Ginza",
+     "miles": 0.9,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "India House",
+     "miles": 0.9,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "KFC",
+     "miles": 0.9,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "McDonald's",
+     "miles": 0.9,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Nano's Bagels",
+     "miles": 0.9,
+     "cuisine": "Bagel",
+     "fastFood": true
+    },
+    {
+     "name": "O-KU",
+     "miles": 0.9,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Olympus Burger",
+     "miles": 0.9,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Papa Murphy's",
+     "miles": 0.9,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Taco Bell",
+     "miles": 0.9,
+     "cuisine": "Tex-Mex",
+     "fastFood": true
+    },
+    {
+     "name": "Tin Roof Grill",
+     "miles": 0.9,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Wendy's",
+     "miles": 0.9,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Chick-fil-A",
+     "miles": 1,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Domino's",
+     "miles": 1,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Rancheritos",
+     "miles": 1,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Ty Fish & Chips",
+     "miles": 1,
+     "cuisine": "Fish And Chips",
+     "fastFood": true
+    },
+    {
+     "name": "Hot Dog on a Stick",
+     "miles": 1.1,
+     "cuisine": "Hot Dog",
+     "fastFood": true
+    },
+    {
+     "name": "Sonic",
+     "miles": 1.1,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Tang Huo Kung Fu",
+     "miles": 1.1,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Asian Potato Chinese & Thai",
+     "miles": 1.2,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Bonsai Japanese Steakhouse",
+     "miles": 1.2,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Curry Connect",
+     "miles": 1.2,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Firehouse Subs",
+     "miles": 1.2,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "La Costa",
+     "miles": 1.2,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Los Garcia Mexican",
+     "miles": 1.2,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Scelto",
+     "miles": 1.2,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Slackwater",
+     "miles": 1.2,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "The Phelidelphia",
+     "miles": 1.2,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Which Wich?",
+     "miles": 1.2,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Arempa's",
+     "miles": 1.3,
+     "cuisine": "Venezuelan",
+     "fastFood": true
+    },
+    {
+     "name": "Charleys Philly Steaks",
+     "miles": 1.3,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Chipotle",
+     "miles": 1.3,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Dairy Queen",
+     "miles": 1.3,
+     "cuisine": "Ice Cream",
+     "fastFood": true
+    },
+    {
+     "name": "Greek Kabob",
+     "miles": 1.3,
+     "cuisine": "Greek",
+     "fastFood": true
+    },
+    {
+     "name": "Libertango Steakhouse",
+     "miles": 1.3,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "Melty Way",
+     "miles": 1.3,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Osaka Japan",
+     "miles": 1.3,
+     "cuisine": "Japanese",
+     "fastFood": true
+    },
+    {
+     "name": "Panda Express",
+     "miles": 1.3,
+     "cuisine": "Chinese",
+     "fastFood": true
+    },
+    {
+     "name": "Pei Wei",
+     "miles": 1.3,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Rumbi's Island Grill",
+     "miles": 1.3,
+     "cuisine": "International",
+     "fastFood": false
+    },
+    {
+     "name": "Santorini's",
+     "miles": 1.3,
+     "cuisine": "Greek",
+     "fastFood": false
+    },
+    {
+     "name": "Sbarro",
+     "miles": 1.3,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Uncle Sharkii Poke",
+     "miles": 1.3,
+     "cuisine": "Poke",
+     "fastFood": false
+    },
+    {
+     "name": "Wingstop",
+     "miles": 1.3,
+     "cuisine": "Wings",
+     "fastFood": true
+    },
+    {
+     "name": "Cafe Zupas",
+     "miles": 1.4,
+     "cuisine": "Sandwich",
+     "fastFood": false
+    },
+    {
+     "name": "Carl's Jr.",
+     "miles": 1.4,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Chili's",
+     "miles": 1.4,
+     "cuisine": "Tex-Mex",
+     "fastFood": false
+    },
+    {
+     "name": "Five Guys",
+     "miles": 1.4,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Fratelli Ristorante",
+     "miles": 1.4,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Freshëns",
+     "miles": 1.4,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Iceberg Drive Inn",
+     "miles": 1.4,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Mimi's Cafe",
+     "miles": 1.4,
+     "cuisine": "French",
+     "fastFood": false
+    },
+    {
+     "name": "Pretzelmaker",
+     "miles": 1.4,
+     "cuisine": "Pretzel",
+     "fastFood": true
+    },
+    {
+     "name": "Salt City Burger",
+     "miles": 1.4,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Wallabys",
+     "miles": 1.4,
+     "cuisine": "Regional",
+     "fastFood": false
+    },
+    {
+     "name": "Wing Nutz",
+     "miles": 1.4,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Cafe Rio",
+     "miles": 1.5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "La Fountain Mexican",
+     "miles": 1.5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Olive Garden",
+     "miles": 1.5,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Texas Roadhouse",
+     "miles": 1.5,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "Einstein Bros. Bagels",
+     "miles": 1.6,
+     "cuisine": "Bagel",
+     "fastFood": true
+    },
+    {
+     "name": "El Pollo Loco",
+     "miles": 1.6,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Jamba",
+     "miles": 1.6,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Jimmy John's",
+     "miles": 1.6,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Krispy Kreme",
+     "miles": 1.6,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Lee Sushi",
+     "miles": 1.6,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Los Cucos",
+     "miles": 1.6,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Tiburon",
+     "miles": 1.6,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Via 313",
+     "miles": 1.6,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Zapareco",
+     "miles": 1.6,
+     "cuisine": "Venezuelan",
+     "fastFood": false
+    },
+    {
+     "name": "Bumblebees BBQ and Grill",
+     "miles": 1.7,
+     "cuisine": "Korean",
+     "fastFood": false
+    },
+    {
+     "name": "Fuji Japanese Steakhouse",
+     "miles": 1.7,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Legends Pub & Grill",
+     "miles": 1.7,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Simply Thai",
+     "miles": 1.7,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Sunday's Best",
+     "miles": 1.7,
+     "cuisine": "Brunch",
+     "fastFood": false
+    },
+    {
+     "name": "Carvers Steak and Seafood",
+     "miles": 1.8,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Always Peru",
+     "miles": 1.9,
+     "cuisine": "Peruvian",
+     "fastFood": false
+    },
+    {
+     "name": "B&D Burgers",
+     "miles": 1.9,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Bawarchi",
+     "miles": 1.9,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Del Barrio Cafe",
+     "miles": 1.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "HuHot Mongolian Grill",
+     "miles": 1.9,
+     "cuisine": "Mongolian Grill",
+     "fastFood": true
+    },
+    {
+     "name": "IHOP",
+     "miles": 1.9,
+     "cuisine": "Breakfast",
+     "fastFood": false
+    },
+    {
+     "name": "Recharge Pub & Grub",
+     "miles": 1.9,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Arctic Circle",
+     "miles": 2,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Barbacoa",
+     "miles": 2,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "DQ Grill & Chill",
+     "miles": 2,
+     "cuisine": "Ice Cream",
+     "fastFood": true
+    },
+    {
+     "name": "JCW's The Burger Boys",
+     "miles": 2,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Maria's Mexican Grill",
+     "miles": 2,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Moochie's",
+     "miles": 2,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Cafe Anh Hong",
+     "miles": 2.1,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Del Taco",
+     "miles": 2.1,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Eiko Cafe sushi & donburi",
+     "miles": 2.1,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Fajita Grill",
+     "miles": 2.1,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Kneaders",
+     "miles": 2.1,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Market Street Grill",
+     "miles": 2.1,
+     "cuisine": "Seafood",
+     "fastFood": false
+    },
+    {
+     "name": "Noodle and Dumpling",
+     "miles": 2.1,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Raising Cane's",
+     "miles": 2.1,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Shake Shack",
+     "miles": 2.1,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Taste of Punjab",
+     "miles": 2.1,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Tsunami Restaurant and Sushi Bar",
+     "miles": 2.1,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Dunkin'",
+     "miles": 2.2,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "India Palace Curry Pizza",
+     "miles": 2.2,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Katsu City",
+     "miles": 2.2,
+     "cuisine": "Korean",
+     "fastFood": false
+    },
+    {
+     "name": "La Condesa",
+     "miles": 2.2,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Marco's Pizza",
+     "miles": 2.2,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Mo'Bettahs",
+     "miles": 2.2,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Nami Lily Sushi & Ramen",
+     "miles": 2.2,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Roxberry",
+     "miles": 2.2,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Saffron Valley Indian Street Food",
+     "miles": 2.2,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Tacos El Pariente",
+     "miles": 2.2,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Tha Siam",
+     "miles": 2.2,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Tushar",
+     "miles": 2.2,
+     "cuisine": "Brazilian",
+     "fastFood": false
+    },
+    {
+     "name": "Vessel Kitchen",
+     "miles": 2.2,
+     "cuisine": "Regional",
+     "fastFood": false
+    },
+    {
+     "name": "Yonutz",
+     "miles": 2.2,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Altojitos",
+     "miles": 2.3,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Big Daddy's Pizza",
+     "miles": 2.3,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Caleo",
+     "miles": 2.3,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "La Fondita",
+     "miles": 2.3,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Royal India",
+     "miles": 2.3,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "The Bambino",
+     "miles": 2.3,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Village Baker",
+     "miles": 2.3,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Zao Asian Cafe",
+     "miles": 2.3,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Black Sheep Bar & Grill",
+     "miles": 2.4,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Buffalo Wild Wings",
+     "miles": 2.4,
+     "cuisine": "Wings",
+     "fastFood": false
+    },
+    {
+     "name": "Burger King",
+     "miles": 2.4,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Ginna's Café",
+     "miles": 2.4,
+     "cuisine": "",
+     "fastFood": true
+    },
+    {
+     "name": "Hot Oven Pizza",
+     "miles": 2.4,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Pizza Hut",
+     "miles": 2.4,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Big Tortas",
+     "miles": 2.5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Daylight Donuts",
+     "miles": 2.5,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Di Napoli",
+     "miles": 2.5,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "El Padrino Kitchen",
+     "miles": 2.5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Flavors of India",
+     "miles": 2.5,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Jersey Mike's Subs",
+     "miles": 2.5,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "La Puente",
+     "miles": 2.5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Little Caesars",
+     "miles": 2.5,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Makanmakan",
+     "miles": 2.5,
+     "cuisine": "Indonesian",
+     "fastFood": false
+    },
+    {
+     "name": "Nagoya",
+     "miles": 2.5,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Naivedhyam Cafe",
+     "miles": 2.5,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Red Basil",
+     "miles": 2.5,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Robeks",
+     "miles": 2.5,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "T.H. Barbecue Co.",
+     "miles": 2.5,
+     "cuisine": "Barbecue",
+     "fastFood": false
+    },
+    {
+     "name": "Thai Mango",
+     "miles": 2.5,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "The Habit Burger Grill",
+     "miles": 2.5,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "The Original Pancake House",
+     "miles": 2.5,
+     "cuisine": "Breakfast",
+     "fastFood": false
+    },
+    {
+     "name": "V Burger",
+     "miles": 2.5,
+     "cuisine": "Venezuelan",
+     "fastFood": false
+    },
+    {
+     "name": "Wingers",
+     "miles": 2.5,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Wok King",
+     "miles": 2.5,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "A&W",
+     "miles": 2.6,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Archibald's",
+     "miles": 2.6,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "BFF Turon",
+     "miles": 2.6,
+     "cuisine": "Filipino",
+     "fastFood": false
+    },
+    {
+     "name": "Chabaar Beyond Thai",
+     "miles": 2.6,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "El Farol",
+     "miles": 2.6,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Mystique Dining",
+     "miles": 2.6,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Pizzeria Limon",
+     "miles": 2.6,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "The Orange Peel",
+     "miles": 2.6,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "The Smoked Taco",
+     "miles": 2.6,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Togo's",
+     "miles": 2.6,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Tropical Smoothie Cafe",
+     "miles": 2.6,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Beto's Mexican Food",
+     "miles": 2.7,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Bohemian Brewery",
+     "miles": 2.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Denny's",
+     "miles": 2.7,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Ganesh Indian Cuisine",
+     "miles": 2.7,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Hoof & Vine",
+     "miles": 2.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Korean Barbecue of Utah",
+     "miles": 2.7,
+     "cuisine": "Korean",
+     "fastFood": false
+    },
+    {
+     "name": "Landmark Grill",
+     "miles": 2.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Localz Bistro",
+     "miles": 2.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Mi Rico Burrito",
+     "miles": 2.7,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Outback Steakhouse",
+     "miles": 2.7,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Papa John's",
+     "miles": 2.7,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Pho 9",
+     "miles": 2.7,
+     "cuisine": "Korean",
+     "fastFood": false
+    },
+    {
+     "name": "Red Corner China Diner",
+     "miles": 2.7,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Samurai Noodle",
+     "miles": 2.7,
+     "cuisine": "Ramen",
+     "fastFood": false
+    },
+    {
+     "name": "Smart Cookie",
+     "miles": 2.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Toscano",
+     "miles": 2.7,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Tsunami",
+     "miles": 2.7,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Vegan Bowl",
+     "miles": 2.7,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Arempa's Venezuelan Cuisine and Bar",
+     "miles": 2.8,
+     "cuisine": "Venezuelan",
+     "fastFood": false
+    },
+    {
+     "name": "Asian Star",
+     "miles": 2.8,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Belgian Waffle",
+     "miles": 2.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Costa Vida",
+     "miles": 2.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Freddy's",
+     "miles": 2.8,
+     "cuisine": "Ice Cream",
+     "fastFood": true
+    },
+    {
+     "name": "Midvale Mining Cafe & Catering",
+     "miles": 2.8,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "MOD Pizza",
+     "miles": 2.8,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Napoli's Italian Restaurant",
+     "miles": 2.8,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Penny Ann's Cafe",
+     "miles": 2.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Sukiya Sushi & Japanese Buffet",
+     "miles": 2.8,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "The Sushi Japanese Cuisine",
+     "miles": 2.8,
+     "cuisine": "Seafood",
+     "fastFood": false
+    },
+    {
+     "name": "Astro Burger",
+     "miles": 2.9,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Black Bear Diner",
+     "miles": 2.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Bowls Superfood",
+     "miles": 2.9,
+     "cuisine": "AçAí",
+     "fastFood": true
+    },
+    {
+     "name": "Cafe Trang",
+     "miles": 2.9,
+     "cuisine": "Vietnamese",
+     "fastFood": false
+    },
+    {
+     "name": "Cupbop",
+     "miles": 2.9,
+     "cuisine": "Korean",
+     "fastFood": true
+    },
+    {
+     "name": "Golden Corral",
+     "miles": 2.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Great India",
+     "miles": 2.9,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Kabob Bros",
+     "miles": 2.9,
+     "cuisine": "Middle Eastern",
+     "fastFood": false
+    },
+    {
+     "name": "La Frontera",
+     "miles": 2.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Milly's Subs & Soda",
+     "miles": 2.9,
+     "cuisine": "",
+     "fastFood": true
+    },
+    {
+     "name": "Mochinut",
+     "miles": 2.9,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Oh Mai Sandwich Kitchen",
+     "miles": 2.9,
+     "cuisine": "Vietnamese",
+     "fastFood": true
+    },
+    {
+     "name": "Pretty Bird",
+     "miles": 2.9,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "R&R BBQ",
+     "miles": 2.9,
+     "cuisine": "Barbecue",
+     "fastFood": false
+    },
+    {
+     "name": "Ramblin Roads",
+     "miles": 2.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Sakura Express",
+     "miles": 2.9,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Sodalicious",
+     "miles": 2.9,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Zaxby's",
+     "miles": 2.9,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "1000 Degrees Neapolitan Pizza",
+     "miles": 3,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Culver's",
+     "miles": 3,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Dave's Hot Chicken",
+     "miles": 3,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Donut Star Cafe",
+     "miles": 3,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "DP Cheesesteaks",
+     "miles": 3,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "First Watch",
+     "miles": 3,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Hires",
+     "miles": 3,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Itto Sushi",
+     "miles": 3,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Keyaki Sushi",
+     "miles": 3,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Popeyes",
+     "miles": 3,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Rice King",
+     "miles": 3,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Shugarlandia",
+     "miles": 3,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Thai Spice",
+     "miles": 3,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "The Pie Pizzeria",
+     "miles": 3,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Tokyo Teriyaki",
+     "miles": 3,
+     "cuisine": "Japanese",
+     "fastFood": true
+    },
+    {
+     "name": "Tonyburgers",
+     "miles": 3,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Watershed Pub + Kitchen",
+     "miles": 3,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Zeitoon Persian Cafe",
+     "miles": 3,
+     "cuisine": "Persian",
+     "fastFood": false
+    },
+    {
+     "name": "Astro Burgers",
+     "miles": 3.1,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Chopfuku",
+     "miles": 3.1,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "JDawgs",
+     "miles": 3.1,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "LongHorn Steakhouse",
+     "miles": 3.1,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "Mo' Bettahs",
+     "miles": 3.1,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Puerta Vallarta",
+     "miles": 3.1,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Sal Y Limon",
+     "miles": 3.1,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Sri Annapoorani",
+     "miles": 3.1,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Su Casa",
+     "miles": 3.1,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Tacos 1905",
+     "miles": 3.1,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Tacos Lopez",
+     "miles": 3.1,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Teriyaki Grill",
+     "miles": 3.1,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Toro Ramen",
+     "miles": 3.1,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Wienerschnitzel",
+     "miles": 3.1,
+     "cuisine": "Hot Dog",
+     "fastFood": true
+    },
+    {
+     "name": "Cubby's",
+     "miles": 3.2,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Happy Assai",
+     "miles": 3.2,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "In-N-Out Burger",
+     "miles": 3.2,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Koino Poke",
+     "miles": 3.2,
+     "cuisine": "",
+     "fastFood": true
+    },
+    {
+     "name": "Mandarin Garden",
+     "miles": 3.2,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Mi Ranchito Mexican Restaurant",
+     "miles": 3.2,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Mirazur Parrilla Colombiana",
+     "miles": 3.2,
+     "cuisine": "Colombian",
+     "fastFood": false
+    },
+    {
+     "name": "Sake",
+     "miles": 3.2,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "The Pie Pizzaria",
+     "miles": 3.2,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Apollo Burger",
+     "miles": 3.3,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Apple Spice",
+     "miles": 3.3,
+     "cuisine": "Sandwich",
+     "fastFood": false
+    },
+    {
+     "name": "Happy Lamb Hot Pot",
+     "miles": 3.3,
+     "cuisine": "Mongolian",
+     "fastFood": false
+    },
+    {
+     "name": "Jim's Family Restaurant",
+     "miles": 3.3,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Thai Spoon",
+     "miles": 3.3,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Waffle Love",
+     "miles": 3.3,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Beto's",
+     "miles": 3.4,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Les Barbecue Sandwiches",
+     "miles": 3.4,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Aroon Thai Kitchen",
+     "miles": 3.5,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "El Morelense",
+     "miles": 3.5,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Empire Wok",
+     "miles": 3.5,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "Louks Greek Baby Donuts",
+     "miles": 3.5,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Pirate O's Deli",
+     "miles": 3.5,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Pizza Hut Express",
+     "miles": 3.5,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Red Lobster",
+     "miles": 3.5,
+     "cuisine": "Seafood",
+     "fastFood": false
+    },
+    {
+     "name": "Red Robin",
+     "miles": 3.5,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Romano's Macaroni Grill",
+     "miles": 3.5,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Chuck-a-Rama",
+     "miles": 3.6,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Crazy D's Hot Chicken",
+     "miles": 3.6,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Dali Crepes",
+     "miles": 3.6,
+     "cuisine": "Crepe",
+     "fastFood": false
+    },
+    {
+     "name": "La Lola Tacos",
+     "miles": 3.6,
+     "cuisine": "Taco",
+     "fastFood": false
+    },
+    {
+     "name": "Noodles & Company",
+     "miles": 3.6,
+     "cuisine": "Pasta",
+     "fastFood": false
+    },
+    {
+     "name": "Pizzeria Limone",
+     "miles": 3.6,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Protein Foundry",
+     "miles": 3.6,
+     "cuisine": "Smoothie",
+     "fastFood": false
+    },
+    {
+     "name": "Rio Acai",
+     "miles": 3.6,
+     "cuisine": "AçAí",
+     "fastFood": true
+    },
+    {
+     "name": "Swig",
+     "miles": 3.6,
+     "cuisine": "Soda",
+     "fastFood": true
+    },
+    {
+     "name": "Taco Time",
+     "miles": 3.6,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Zaferan",
+     "miles": 3.6,
+     "cuisine": "Mediterranean",
+     "fastFood": false
+    },
+    {
+     "name": "Dairy Queen/Orange Julius",
+     "miles": 3.7,
+     "cuisine": "Ice Cream",
+     "fastFood": true
+    },
+    {
+     "name": "Fogo de Chão",
+     "miles": 3.7,
+     "cuisine": "Brazilian",
+     "fastFood": false
+    },
+    {
+     "name": "Great Steak",
+     "miles": 3.7,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Kove Teriyaki",
+     "miles": 3.7,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Miyazaki",
+     "miles": 3.7,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "P.F. Chang's",
+     "miles": 3.7,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Rancherito's",
+     "miles": 3.7,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Red Rock Brewing",
+     "miles": 3.7,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Rooster’s Gourmet Popcorn",
+     "miles": 3.7,
+     "cuisine": "Popcorn",
+     "fastFood": true
+    },
+    {
+     "name": "Simply Sushi",
+     "miles": 3.7,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "The Cheesecake Factory",
+     "miles": 3.7,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "The Ragged Rooster",
+     "miles": 3.7,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Wasabi Sushi",
+     "miles": 3.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Wombat Bagels",
+     "miles": 3.7,
+     "cuisine": "Bagel",
+     "fastFood": true
+    },
+    {
+     "name": "Basta Pasteria",
+     "miles": 3.8,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Brio",
+     "miles": 3.8,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Cubby’s",
+     "miles": 3.8,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Cupbop Korean BBQ",
+     "miles": 3.8,
+     "cuisine": "Korean",
+     "fastFood": false
+    },
+    {
+     "name": "Dee Garden",
+     "miles": 3.8,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Desi Kitchen",
+     "miles": 3.8,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Fresh Fin",
+     "miles": 3.8,
+     "cuisine": "Seafood",
+     "fastFood": false
+    },
+    {
+     "name": "Fueled Fresh Kitchen",
+     "miles": 3.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Goodwood Barbecue",
+     "miles": 3.8,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Guadalahonky's Mexican",
+     "miles": 3.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Houston TX Hot Chicken",
+     "miles": 3.8,
+     "cuisine": "Fried Chicken",
+     "fastFood": false
+    },
+    {
+     "name": "Kompas Taqueria",
+     "miles": 3.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Las Glorias Mexican",
+     "miles": 3.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Little Thai Kitchen by Laan Thai",
+     "miles": 3.8,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Maize",
+     "miles": 3.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Mint Sushi",
+     "miles": 3.8,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Rumbi Island Grill",
+     "miles": 3.8,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Spitz",
+     "miles": 3.8,
+     "cuisine": "Mediterranean",
+     "fastFood": false
+    },
+    {
+     "name": "Sushi Bomb",
+     "miles": 3.8,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Taqueria 27",
+     "miles": 3.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Taqueria el Rey de Oros",
+     "miles": 3.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Thai Land",
+     "miles": 3.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Tuk Tuks",
+     "miles": 3.8,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "VIA 313 Pizzeria",
+     "miles": 3.8,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Yan Express",
+     "miles": 3.8,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Arigato Sushi",
+     "miles": 3.9,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Aroma Fine Indian Cuisine",
+     "miles": 3.9,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Casa Linda",
+     "miles": 3.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "CupBop BBQ",
+     "miles": 3.9,
+     "cuisine": "Korean",
+     "fastFood": false
+    },
+    {
+     "name": "Gourmandise",
+     "miles": 3.9,
+     "cuisine": "Sandwich",
+     "fastFood": false
+    },
+    {
+     "name": "Hash Kitchen",
+     "miles": 3.9,
+     "cuisine": "Breakfast",
+     "fastFood": false
+    },
+    {
+     "name": "La Hacienda",
+     "miles": 3.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Leatherby's",
+     "miles": 3.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Oak Wood Fire Kitchen",
+     "miles": 3.9,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Oh Mai",
+     "miles": 3.9,
+     "cuisine": "Vietnamese",
+     "fastFood": false
+    },
+    {
+     "name": "Paradise Biryani Pointe",
+     "miles": 3.9,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Penny Ann's Café",
+     "miles": 3.9,
+     "cuisine": "Breakfast",
+     "fastFood": false
+    },
+    {
+     "name": "Side of Aloha",
+     "miles": 3.9,
+     "cuisine": "Hawaiian",
+     "fastFood": false
+    },
+    {
+     "name": "Teriyaki Asian Grill",
+     "miles": 3.9,
+     "cuisine": "Asian",
+     "fastFood": false
+    },
+    {
+     "name": "White Tomato",
+     "miles": 3.9,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "You & I Kitchen",
+     "miles": 3.9,
+     "cuisine": "Vietnamese",
+     "fastFood": false
+    },
+    {
+     "name": "Capriotti's Sandwich Shop",
+     "miles": 4,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Cottonwood Heights Cafe",
+     "miles": 4,
+     "cuisine": "Diner",
+     "fastFood": false
+    },
+    {
+     "name": "Crumbl Cookies",
+     "miles": 4,
+     "cuisine": "Dessert",
+     "fastFood": false
+    },
+    {
+     "name": "Doner Kebab Express",
+     "miles": 4,
+     "cuisine": "Greek",
+     "fastFood": false
+    },
+    {
+     "name": "East Coast Subs",
+     "miles": 4,
+     "cuisine": "Sandwich",
+     "fastFood": false
+    },
+    {
+     "name": "New Thai Cafe",
+     "miles": 4,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Sauce Boss Southern Kitchen",
+     "miles": 4,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Tea Rose Thai Express",
+     "miles": 4,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Teru Sushi",
+     "miles": 4,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Cancun Cafe",
+     "miles": 4.1,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Garage Grill",
+     "miles": 4.1,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Roxberry Juice Co.",
+     "miles": 4.1,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Twisted Sugar",
+     "miles": 4.1,
+     "cuisine": "Dessert",
+     "fastFood": false
+    },
+    {
+     "name": "Braza Grill",
+     "miles": 4.2,
+     "cuisine": "Brazilian",
+     "fastFood": false
+    },
+    {
+     "name": "Cliff Dining Pub",
+     "miles": 4.2,
+     "cuisine": "Regional",
+     "fastFood": false
+    },
+    {
+     "name": "Cultivate Craft Kitchen",
+     "miles": 4.2,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Frankie's Pizza",
+     "miles": 4.2,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "JINYA Ramen Bar",
+     "miles": 4.2,
+     "cuisine": "Ramen",
+     "fastFood": false
+    },
+    {
+     "name": "Roxberry Juice",
+     "miles": 4.2,
+     "cuisine": "",
+     "fastFood": true
+    },
+    {
+     "name": "Sumac Cafe",
+     "miles": 4.2,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Village Inn",
+     "miles": 4.2,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Futoi Roll Sushi Restaurant",
+     "miles": 4.3,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "La Palapa Taqueria",
+     "miles": 4.3,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Root'd Cafe",
+     "miles": 4.3,
+     "cuisine": "Regional",
+     "fastFood": false
+    },
+    {
+     "name": "Victor's Pizza",
+     "miles": 4.3,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Coco's Neveria Y Taqueria",
+     "miles": 4.4,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Los Tapatios Taco Grill",
+     "miles": 4.4,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "New Dragon Diner",
+     "miles": 4.4,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Pizza Pie Cafe",
+     "miles": 4.4,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "SLC Dhaba",
+     "miles": 4.4,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Woody's Drive-In",
+     "miles": 4.4,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "A Lo Maracucho",
+     "miles": 4.5,
+     "cuisine": "Venezuelan",
+     "fastFood": false
+    },
+    {
+     "name": "La Cocina",
+     "miles": 4.5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Lone Star Taqueria",
+     "miles": 4.5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Nuan's Thai Kitchen",
+     "miles": 4.5,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "357 Burgers",
+     "miles": 4.6,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Chubby's Cafe",
+     "miles": 4.6,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Einstein's Bagels",
+     "miles": 4.6,
+     "cuisine": "American",
+     "fastFood": true
+    },
+    {
+     "name": "Greek Souvlaki",
+     "miles": 4.6,
+     "cuisine": "Greek",
+     "fastFood": false
+    },
+    {
+     "name": "Sushi Ya",
+     "miles": 4.6,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "The Huddle Sports Bar and Grill",
+     "miles": 4.6,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Carmine's",
+     "miles": 4.7,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Gossip Kitchen",
+     "miles": 4.7,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Melty",
+     "miles": 4.7,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Namaste Salt Lake",
+     "miles": 4.7,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Yoshi's Japanese Grill",
+     "miles": 4.7,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Golden Tree",
+     "miles": 4.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Gualberto's",
+     "miles": 4.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Akasaka Sushi",
+     "miles": 4.9,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "China Grill",
+     "miles": 4.9,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Greek City Grill",
+     "miles": 4.9,
+     "cuisine": "Greek",
+     "fastFood": false
+    },
+    {
+     "name": "Poke Kings",
+     "miles": 4.9,
+     "cuisine": "Seafood",
+     "fastFood": false
+    },
+    {
+     "name": "Thai Orchid",
+     "miles": 4.9,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Casa Salvaje Steak House and Grill",
+     "miles": 5,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "Papa Murphey's Pizza",
+     "miles": 5,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Spice Bistro",
+     "miles": 5,
+     "cuisine": "Indian",
+     "fastFood": false
+    }
+   ]
+  },
+  "thanksgiving-point": {
+   "lat": 40.42489,
+   "lon": -111.88487,
+   "restaurants": [
+    {
+     "name": "Harvest Restaurant",
+     "miles": 0.1,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Curry Pizza",
+     "miles": 0.3,
+     "cuisine": "Curry",
+     "fastFood": false
+    },
+    {
+     "name": "Hamachi Sushi and Ramen Bar",
+     "miles": 0.3,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Nékter Juice Bar",
+     "miles": 0.3,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Slapfish",
+     "miles": 0.3,
+     "cuisine": "Seafood",
+     "fastFood": true
+    },
+    {
+     "name": "Teri Yaki",
+     "miles": 0.3,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Village Baker",
+     "miles": 0.3,
+     "cuisine": "Lunch",
+     "fastFood": false
+    },
+    {
+     "name": "Blaze Pizza",
+     "miles": 0.4,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Chick-fil-A",
+     "miles": 0.4,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Taco Bell",
+     "miles": 0.4,
+     "cuisine": "Tex-Mex",
+     "fastFood": true
+    },
+    {
+     "name": "Wendy's",
+     "miles": 0.4,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Chipotle",
+     "miles": 0.5,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Jamba",
+     "miles": 0.5,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "McDonald's",
+     "miles": 0.5,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Noodles & Company",
+     "miles": 0.5,
+     "cuisine": "Pasta",
+     "fastFood": false
+    },
+    {
+     "name": "Spitz",
+     "miles": 0.5,
+     "cuisine": "Mediterranean",
+     "fastFood": false
+    },
+    {
+     "name": "Strap Tank Brewery",
+     "miles": 0.5,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Wingstop",
+     "miles": 0.5,
+     "cuisine": "Wings",
+     "fastFood": true
+    },
+    {
+     "name": "Braza Grill",
+     "miles": 0.6,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "Cafe Rio",
+     "miles": 0.6,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Cafe Trang Bistro",
+     "miles": 0.6,
+     "cuisine": "Vietnamese",
+     "fastFood": false
+    },
+    {
+     "name": "Capriotti's",
+     "miles": 0.6,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Five Guys",
+     "miles": 0.6,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Panda Express",
+     "miles": 0.6,
+     "cuisine": "Chinese",
+     "fastFood": true
+    },
+    {
+     "name": "Summit Pizza Co",
+     "miles": 0.6,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Aubergine & Company",
+     "miles": 0.7,
+     "cuisine": "Mediterranean",
+     "fastFood": false
+    },
+    {
+     "name": "Baan Thai Cuisine & Bar",
+     "miles": 0.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Bona Vita",
+     "miles": 0.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Carl's Jr.",
+     "miles": 0.7,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Cupbop",
+     "miles": 0.7,
+     "cuisine": "Korean",
+     "fastFood": true
+    },
+    {
+     "name": "Dunkin'",
+     "miles": 0.7,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "JCW's",
+     "miles": 0.7,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Johnny Rockets",
+     "miles": 0.7,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Melty",
+     "miles": 0.7,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "R&R BBQ",
+     "miles": 0.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Red Fuego",
+     "miles": 0.7,
+     "cuisine": "Peruvian",
+     "fastFood": false
+    },
+    {
+     "name": "SLABpizza",
+     "miles": 0.7,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Taqueria 27 Lehi",
+     "miles": 0.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "The Original Pancake House",
+     "miles": 0.7,
+     "cuisine": "Breakfast",
+     "fastFood": false
+    },
+    {
+     "name": "Tsunami",
+     "miles": 0.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Zulu Piri Piri Chicken Grille",
+     "miles": 0.7,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Apollo Burger",
+     "miles": 0.8,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Auntie Anne's",
+     "miles": 0.8,
+     "cuisine": "Pretzel",
+     "fastFood": true
+    },
+    {
+     "name": "Café Zupas",
+     "miles": 0.8,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Costa Vida",
+     "miles": 0.8,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Cubby's",
+     "miles": 0.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Firehouse Subs",
+     "miles": 0.8,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "J Dawgs",
+     "miles": 0.8,
+     "cuisine": "Hot Dog",
+     "fastFood": true
+    },
+    {
+     "name": "JINYA Ramen Bar",
+     "miles": 0.8,
+     "cuisine": "Ramen",
+     "fastFood": false
+    },
+    {
+     "name": "Mo Bettahs",
+     "miles": 0.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Padeli's Street Greek",
+     "miles": 0.8,
+     "cuisine": "Greek",
+     "fastFood": false
+    },
+    {
+     "name": "Popeyes",
+     "miles": 0.8,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Sakura Sushi",
+     "miles": 0.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Smashburger",
+     "miles": 0.8,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Little Caesars",
+     "miles": 1.4,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Sabaidee",
+     "miles": 2.3,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Denny's",
+     "miles": 2.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Domino's",
+     "miles": 2.9,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "El Mexiquense Grill",
+     "miles": 2.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Sean's Smokehouse BBQ & Grill",
+     "miles": 2.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Subway",
+     "miles": 2.9,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Tenney's Pizza",
+     "miles": 2.9,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Viet Deli",
+     "miles": 2.9,
+     "cuisine": "Vietnamese",
+     "fastFood": false
+    },
+    {
+     "name": "Dave's Hot Chicken",
+     "miles": 3,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Del Taco",
+     "miles": 3,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Pizza Hut",
+     "miles": 3,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Thai House Cuisine",
+     "miles": 3,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Won Won Wok",
+     "miles": 3,
+     "cuisine": "Chinese",
+     "fastFood": false
+    },
+    {
+     "name": "Burger King",
+     "miles": 3.1,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Arctic Circle",
+     "miles": 3.2,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Betos",
+     "miles": 3.2,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Chubby's Cafe",
+     "miles": 3.2,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "East Moon Sushi & Grill",
+     "miles": 3.2,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Hama Sushi",
+     "miles": 3.2,
+     "cuisine": "Sushi",
+     "fastFood": true
+    },
+    {
+     "name": "Jack in the Box",
+     "miles": 3.2,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Mountain Mike's",
+     "miles": 3.2,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Nautical Bowls",
+     "miles": 3.2,
+     "cuisine": "Smoothie",
+     "fastFood": true
+    },
+    {
+     "name": "Raising Cane's",
+     "miles": 3.2,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Rio Açaí",
+     "miles": 3.2,
+     "cuisine": "Brazilian",
+     "fastFood": true
+    },
+    {
+     "name": "Sila Thai Kitchen",
+     "miles": 3.2,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Teriyaki Grill",
+     "miles": 3.2,
+     "cuisine": "Asian",
+     "fastFood": true
+    },
+    {
+     "name": "Tokyo Japanise Stake House and Sushi Bar",
+     "miles": 3.2,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "DP Cheesesteaks",
+     "miles": 3.3,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "KFC",
+     "miles": 3.3,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Mo' Bettahs",
+     "miles": 3.3,
+     "cuisine": "Hawaiian",
+     "fastFood": true
+    },
+    {
+     "name": "Nachos Live",
+     "miles": 3.3,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Roxberry Juice",
+     "miles": 3.3,
+     "cuisine": "",
+     "fastFood": true
+    },
+    {
+     "name": "Tree of Life",
+     "miles": 3.3,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Edna's Market & Grille",
+     "miles": 3.4,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Pho 888",
+     "miles": 3.4,
+     "cuisine": "Thai",
+     "fastFood": false
+    },
+    {
+     "name": "Tapa Sushi",
+     "miles": 3.4,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "The Place Pizza",
+     "miles": 3.4,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "The Smoked Taco",
+     "miles": 3.4,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Costco Food Court",
+     "miles": 3.5,
+     "cuisine": "Hot Dog",
+     "fastFood": true
+    },
+    {
+     "name": "Iceberg",
+     "miles": 3.5,
+     "cuisine": "American",
+     "fastFood": true
+    },
+    {
+     "name": "Zao Asian Cafe",
+     "miles": 3.5,
+     "cuisine": "Asian",
+     "fastFood": true
+    },
+    {
+     "name": "Jersey Mike's Subs",
+     "miles": 3.6,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Jimmy John's",
+     "miles": 3.6,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Olive Garden",
+     "miles": 3.6,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Papa Murphy's",
+     "miles": 3.6,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Tepanyaki",
+     "miles": 3.6,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Changs Food",
+     "miles": 3.7,
+     "cuisine": "Chinese",
+     "fastFood": true
+    },
+    {
+     "name": "Ganesh Express",
+     "miles": 3.7,
+     "cuisine": "Indian",
+     "fastFood": true
+    },
+    {
+     "name": "Habit Burger & Grill",
+     "miles": 3.7,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Houston Hot Chicken",
+     "miles": 3.7,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Paco's Tacos",
+     "miles": 3.7,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Zaperoco Internacional",
+     "miles": 3.7,
+     "cuisine": "Venezuelan",
+     "fastFood": true
+    },
+    {
+     "name": "Chili's",
+     "miles": 3.8,
+     "cuisine": "Tex-Mex",
+     "fastFood": false
+    },
+    {
+     "name": "Chuck A Rama",
+     "miles": 3.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "El Mexiquinse Grill",
+     "miles": 3.8,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Ike's Love and Sandwiches",
+     "miles": 3.8,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "One Man Band",
+     "miles": 3.8,
+     "cuisine": "Regional",
+     "fastFood": false
+    },
+    {
+     "name": "Pizzaria Limonoe",
+     "miles": 3.8,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Seven Brothers Burgers",
+     "miles": 3.8,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Slim Chickens",
+     "miles": 3.8,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Spudly Donuts",
+     "miles": 3.8,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Culver's",
+     "miles": 3.9,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "La Fountain",
+     "miles": 3.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "MOD Pizza",
+     "miles": 3.9,
+     "cuisine": "Pizza",
+     "fastFood": true
+    },
+    {
+     "name": "Red 8 Asian and Japanese Cuisine",
+     "miles": 3.9,
+     "cuisine": "Asian",
+     "fastFood": true
+    },
+    {
+     "name": "Teriyaki Madness",
+     "miles": 3.9,
+     "cuisine": "Japanese",
+     "fastFood": true
+    },
+    {
+     "name": "Texas Roadhouse",
+     "miles": 3.9,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "Arby's",
+     "miles": 4,
+     "cuisine": "Sandwich",
+     "fastFood": true
+    },
+    {
+     "name": "Bombay Kitchen of Saratoga",
+     "miles": 4,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Buffalo Wild Wings",
+     "miles": 4,
+     "cuisine": "Wings",
+     "fastFood": false
+    },
+    {
+     "name": "Cafe Namasthe",
+     "miles": 4,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Daylight Donuts",
+     "miles": 4,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "El Pollo Loco",
+     "miles": 4,
+     "cuisine": "Mexican",
+     "fastFood": true
+    },
+    {
+     "name": "Sinaloa Town",
+     "miles": 4,
+     "cuisine": "Seafood",
+     "fastFood": false
+    },
+    {
+     "name": "CHOM Burger",
+     "miles": 4.1,
+     "cuisine": "Burger",
+     "fastFood": false
+    },
+    {
+     "name": "Little India",
+     "miles": 4.1,
+     "cuisine": "Indian",
+     "fastFood": false
+    },
+    {
+     "name": "Rock Creek Pizza",
+     "miles": 4.1,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Roxberry",
+     "miles": 4.1,
+     "cuisine": "Juice",
+     "fastFood": true
+    },
+    {
+     "name": "Rumbi Island Grill",
+     "miles": 4.1,
+     "cuisine": "Hawaiian",
+     "fastFood": true
+    },
+    {
+     "name": "IHOP",
+     "miles": 4.2,
+     "cuisine": "Breakfast",
+     "fastFood": false
+    },
+    {
+     "name": "Mastra",
+     "miles": 4.2,
+     "cuisine": "Italian",
+     "fastFood": false
+    },
+    {
+     "name": "Mil's Cafe",
+     "miles": 4.3,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Nori Sushi Bar & Grill",
+     "miles": 4.3,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Tamashi Ramen & Sushi Bar",
+     "miles": 4.3,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Toro Ramen and Sushi",
+     "miles": 4.3,
+     "cuisine": "Japanese",
+     "fastFood": false
+    },
+    {
+     "name": "Box Bite",
+     "miles": 4.6,
+     "cuisine": "Brazilian",
+     "fastFood": false
+    },
+    {
+     "name": "Froyo Frozen Yogurt",
+     "miles": 4.7,
+     "cuisine": "Frozen Yogurt",
+     "fastFood": false
+    },
+    {
+     "name": "Kahi Sushi",
+     "miles": 4.7,
+     "cuisine": "Sushi",
+     "fastFood": false
+    },
+    {
+     "name": "Pier 49 Pizza",
+     "miles": 4.7,
+     "cuisine": "Pizza",
+     "fastFood": false
+    },
+    {
+     "name": "Sol Agave",
+     "miles": 4.7,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Super Chix",
+     "miles": 4.7,
+     "cuisine": "Chicken",
+     "fastFood": true
+    },
+    {
+     "name": "Vessel Kitchen",
+     "miles": 4.7,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "Wallaby's Smokehouse",
+     "miles": 4.7,
+     "cuisine": "Steak House",
+     "fastFood": false
+    },
+    {
+     "name": "Aubergine Kitchen",
+     "miles": 4.8,
+     "cuisine": "",
+     "fastFood": false
+    },
+    {
+     "name": "The Habit Burger Grill",
+     "miles": 4.8,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "Black Bear Diner",
+     "miles": 4.9,
+     "cuisine": "American",
+     "fastFood": false
+    },
+    {
+     "name": "Haku Ramen House",
+     "miles": 4.9,
+     "cuisine": "Ramen",
+     "fastFood": false
+    },
+    {
+     "name": "Jurassic Tacos",
+     "miles": 4.9,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Sonic",
+     "miles": 4.9,
+     "cuisine": "Burger",
+     "fastFood": true
+    },
+    {
+     "name": "The Donut Run",
+     "miles": 4.9,
+     "cuisine": "Donut",
+     "fastFood": true
+    },
+    {
+     "name": "Nazca Grill and Peruvian Fusion Cuisine",
+     "miles": 5,
+     "cuisine": "Peruvian",
+     "fastFood": false
+    },
+    {
+     "name": "Ocotillo Prime",
+     "miles": 5,
+     "cuisine": "Mexican",
+     "fastFood": false
+    },
+    {
+     "name": "Waffle Love",
+     "miles": 5,
+     "cuisine": "Breakfast",
+     "fastFood": false
+    }
+   ]
+  }
+ }
+}
