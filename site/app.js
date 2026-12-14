@@ -210,7 +210,7 @@ function renderWhere() {
   const disabled = S.poll.status === "open" && S.me ? "" : "disabled";
   $("theaters").innerHTML = S.config.theaters.map((t) => {
     const favs = (S.restaurants[t.id] || []).map((r) => r.name);
-    const near = (S.nearby?.theaters?.[t.id]?.restaurants || []).filter((r) => !favs.some((f) => f.toLowerCase() === r.name.toLowerCase()));
+    const near = (S.nearby?.theaters?.[t.id]?.restaurants || []).filter((r) => !/megaplex/i.test(r.name) && !favs.some((f) => f.toLowerCase() === r.name.toLowerCase()));
     const opts = [...favs, ...near.map((r) => r.name)];
     const cur = S.eat[t.id] || "";
     const isOther = cur && !opts.includes(cur);
