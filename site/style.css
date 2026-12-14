@@ -408,3 +408,23 @@ h1 { text-transform: uppercase; letter-spacing: .04em; font-weight: 800; color: 
 .flow-grid .card .meta .s { font-size: 13px; }
 .flow-grid .card .meta .links { padding-top: 8px; }
 .flow-grid .rank { left: 10px; bottom: 6px; }
+
+/* iPhone: keep the bottom bar clear of the rounded corners and the home bar */
+.tray { padding: 12px max(8px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+@supports (padding: max(0px)) { .tray { padding-bottom: max(22px, calc(12px + env(safe-area-inset-bottom))); } }
+.tray .tray-inner { padding: 0 12px; }
+.tray-btns .btn { border-radius: 14px; min-height: 52px; }
+body { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+.top { padding-top: max(40px, calc(24px + env(safe-area-inset-top))); }
+.flow-mode .top { padding-top: max(38px, calc(24px + env(safe-area-inset-top))); }
+.top::before { top: max(12px, env(safe-area-inset-top)); }
+.flow-top { padding-top: max(12px, env(safe-area-inset-top)); }
+
+/* Trailer / Details as easy-to-tap stacked buttons */
+.card .meta .links { flex-direction: column; gap: 8px; padding-top: 10px; margin-top: auto; }
+.card .meta .links a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none; }
+.card .meta .links a:hover { border-color: var(--accent); color: var(--accent); }
+.card .meta .links a:active { transform: scale(.97); }
+.card .meta .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card .meta .links a[href*="youtube"]::before { content: "▶"; font-size: 11px; color: var(--accent); }
+.card.ranked .meta .links a { border-color: rgba(242,181,68,.45); }
