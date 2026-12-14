@@ -29,7 +29,8 @@ Resources:
     Type: AWS::Serverless::HttpApi
     Properties:
       CorsConfiguration:
-        AllowOrigins: [!Ref AllowedOrigin]
+        # The site address is listed directly so a stale saved setting can never lock the site out.
+        AllowOrigins: [!Ref AllowedOrigin, "https://asantela.github.io"]
         AllowMethods: [GET, PUT, OPTIONS]
         AllowHeaders: [content-type]
         MaxAge: 3600
