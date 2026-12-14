@@ -209,9 +209,18 @@ function renderWhere() {
   if (!show) return;
   const disabled = S.poll.status === "open" && S.me ? "" : "disabled";
   $("theaters").innerHTML = S.config.theaters.map((t) => {
-    const opts = (S.restaurants[t.id] || []).map((r) => r.name);
+    const favs = (S.restaurants[t.id] || []).map((r) => r.name);
+    const near = (S.nearby?.theaters?.[t.id]?.restaurants || []).filter((r) => !favs.some((f) => f.toLowerCase() === r.name.toLowerCase()));
+    const opts = [...favs, ...near.map((r) => r.name)];
     const cur = S.eat[t.id] || "";
     const isOther = cur && !opts.includes(cur);
+    const opt = (name, label) => `<option value="${esc(name)}" ${name === cur ? "selected" : ""}>${esc(label)}</option>`;
+    const bands = [["Within 1 mile", -1, 1], ["1 to 3 miles", 1, 3], [`3 to ${S.nearby?.radiusMiles || 5} miles`, 3, Infinity]];
+    const nearHtml = bands.map(([label, lo, hi]) => {
+      const rs = near.filter((r) => r.miles > lo && r.miles <= hi);
+      if (!rs.length) return "";
+      return `<optgroup label="${esc(label)}">${rs.map((r) => opt(r.name, [r.name, `${r.miles} mi`, r.cuisine || (r.fastFood ? "Fast food" : "")].filter(Boolean).join(" · "))).join("")}</optgroup>`;
+    }).join("");
     return `<div class="theater ${S.theater === t.id ? "chosen" : ""}">
       <label class="pick">
         <input type="radio" name="theater" value="${esc(t.id)}" ${S.theater === t.id ? "checked" : ""} ${disabled}>
@@ -220,7 +229,7 @@ function renderWhere() {
       <label class="lbl" for="eat-${esc(t.id)}">If we go here, I'd like to eat at…</label>
       <select id="eat-${esc(t.id)}" data-eat="${esc(t.id)}" ${disabled}>
         <option value="">No preference</option>
-        ${opts.map((o) => `<option ${o === cur ? "selected" : ""}>${esc(o)}</option>`).join("")}
+        ${near.length ? `<optgroup label="Family favorites">${favs.map((f) => opt(f, f)).join("")}</optgroup>${nearHtml}` : favs.map((f) => opt(f, f)).join("")}
         <option value="${OTHER}" ${isOther ? "selected" : ""}>Somewhere else (type it)…</option>
       </select>
       <input type="text" data-eat-other="${esc(t.id)}" placeholder="Restaurant name" maxlength="80" value="${isOther ? esc(cur) : ""}" ${isOther ? "" : "hidden"} ${disabled} aria-label="Other restaurant near ${esc(t.name)}">
@@ -351,6 +360,7 @@ async function start() {
     getJSON("restaurants.json", {}), getJSON("movies.json", null), getJSON("showtimes.json", null),
   ]);
   S.restaurants = rest;
+  S.nearby = await getJSON("restaurants-nearby.json", null);
   S.moviesMeta = movies;
   S.movies = movies?.movies || [];
   S.showtimes = shows;

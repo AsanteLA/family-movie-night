@@ -1,0 +1,44 @@
+name: Refresh nearby restaurants
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch-restaurants.mjs
+      - .github/workflows/restaurants.yml
+  schedule:
+    - cron: "41 13 * * 1"   # Mondays, about 6:40 AM Utah time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: restaurants
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look up restaurants near each theater (OpenStreetMap)
+        run: node scripts/fetch-restaurants.mjs site/restaurants-nearby.json
+      - name: Save the list if it changed, then rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain site/restaurants-nearby.json)" ]; then
+            echo "No change to the restaurant list."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/restaurants-nearby.json
+          git commit -m "Refresh nearby restaurants from OpenStreetMap"
+          git push
+          gh workflow run site.yml --ref main

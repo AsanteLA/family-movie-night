@@ -1,0 +1,99 @@
+// Finds restaurants within a few miles of each theater using OpenStreetMap (Overpass API).
+// Usage: node scripts/fetch-restaurants.mjs <outFile>   (default: site/restaurants-nearby.json)
+// If the lookup fails, the existing file is left alone and the script exits 0, so a site build
+// never breaks because the map service is busy.
+import { readFileSync, writeFileSync } from "node:fs";
+
+const outFile = process.argv[2] || new URL("../site/restaurants-nearby.json", import.meta.url).pathname;
+const config = JSON.parse(readFileSync(new URL("../site/config.json", import.meta.url), "utf8"));
+const RADIUS_MILES = config.restaurantRadiusMiles || 5;
+const RADIUS_M = Math.round(RADIUS_MILES * 1609.344);
+const ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+const UA = "family-movie-night (static site restaurant list)";
+
+async function overpass(query) {
+  let lastErr;
+  for (const url of ENDPOINTS) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": UA },
+          body: "data=" + encodeURIComponent(query),
+        });
+        if (res.ok) return (await res.json()).elements;
+        lastErr = new Error(`HTTP ${res.status} from ${url}`);
+      } catch (err) {
+        lastErr = err;
+      }
+      await new Promise((r) => setTimeout(r, 4000 * attempt));
+    }
+  }
+  throw lastErr;
+}
+
+const toRad = (d) => (d * Math.PI) / 180;
+function miles(a, b) {
+  const dLat = toRad(b.lat - a.lat), dLon = toRad(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 3958.8 * 2 * Math.asin(Math.sqrt(h));
+}
+const point = (e) => (e.center ? { lat: e.center.lat, lon: e.center.lon } : { lat: e.lat, lon: e.lon });
+
+// Theater position: lat/lon from config if given, otherwise the Megaplex cinema whose name
+// contains the theater's match word, in the Salt Lake / Utah County area.
+async function locateTheaters() {
+  const missing = config.theaters.filter((t) => t.lat == null || t.lon == null);
+  let cinemas = [];
+  if (missing.length) {
+    cinemas = await overpass('[out:json][timeout:60];nwr["amenity"="cinema"](40.25,-112.15,40.80,-111.70);out center tags;');
+  }
+  return config.theaters.map((t) => {
+    if (t.lat != null && t.lon != null) return { ...t };
+    const word = t.gracenoteMatch.toLowerCase();
+    const hit = cinemas.find((c) => (c.tags?.name || "").toLowerCase().includes(word));
+    if (!hit) throw new Error(`Couldn't find ${t.name} on the map. Add "lat" and "lon" for it in site/config.json.`);
+    console.log(`${t.name}: matched "${hit.tags.name}"`);
+    return { ...t, ...point(hit) };
+  });
+}
+
+function cleanCuisine(c) {
+  if (!c) return "";
+  return c.split(";")[0].replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+}
+
+async function nearby(theater) {
+  const q = `[out:json][timeout:60];nwr["amenity"~"^(restaurant|fast_food)$"]["name"](around:${RADIUS_M},${theater.lat},${theater.lon});out center tags;`;
+  const els = await overpass(q);
+  const best = new Map();
+  for (const e of els) {
+    const t = e.tags || {};
+    if (!t.name || t.disused || t["disused:amenity"]) continue;
+    const d = miles(theater, point(e));
+    if (d > RADIUS_MILES) continue;
+    const key = t.name.trim().toLowerCase();
+    // Chains appear many times: keep the closest one.
+    if (best.has(key) && best.get(key).miles <= d) continue;
+    best.set(key, {
+      name: t.name.trim(),
+      miles: Math.round(d * 10) / 10,
+      cuisine: cleanCuisine(t.cuisine),
+      fastFood: t.amenity === "fast_food",
+    });
+  }
+  return [...best.values()].sort((a, b) => a.miles - b.miles || a.name.localeCompare(b.name));
+}
+
+try {
+  const theaters = await locateTheaters();
+  const out = { generatedAt: new Date().toISOString(), radiusMiles: RADIUS_MILES, source: "OpenStreetMap contributors", theaters: {} };
+  for (const t of theaters) {
+    out.theaters[t.id] = { lat: t.lat, lon: t.lon, restaurants: await nearby(t) };
+    console.log(`${t.name}: ${out.theaters[t.id].restaurants.length} places within ${RADIUS_MILES} miles`);
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  writeFileSync(outFile, JSON.stringify(out, null, 1));
+} catch (err) {
+  console.warn(`Restaurant lookup skipped, keeping the existing list: ${err.message}`);
+}
