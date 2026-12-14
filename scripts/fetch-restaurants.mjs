@@ -116,6 +116,10 @@ async function nearby(theater) {
       miles: Math.round(d * 10) / 10,
       cuisine: cleanCuisine(t.cuisine),
       fastFood: t.amenity === "fast_food",
+      address: [[t["addr:housenumber"], t["addr:street"]].filter(Boolean).join(" "), t["addr:city"]].filter(Boolean).join(", "),
+      website: /^https?:\/\//.test(t.website || t["contact:website"] || "") ? (t.website || t["contact:website"]) : "",
+      lat: Math.round(point(e).lat * 1e5) / 1e5,
+      lon: Math.round(point(e).lon * 1e5) / 1e5,
     });
   }
   return [...best.values()].sort((a, b) => a.miles - b.miles || a.name.localeCompare(b.name));

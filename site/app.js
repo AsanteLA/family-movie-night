@@ -244,8 +244,15 @@ function renderEatList() {
   const isOther = cur && !all.some((r) => r.name === cur);
   const q = (S.eatSearch || "").trim().toLowerCase();
   const match = (r) => !q || r.name.toLowerCase().includes(q) || (r.cuisine || "").toLowerCase().includes(q);
-  const row = (value, title, sub = "") => `<button type="button" class="eat-row" role="radio" aria-checked="${value === cur}" data-eat-pick="${esc(value)}" ${disabled}>
-      <span class="eat-name">${esc(title)}</span>${sub ? `<span class="eat-sub">${esc(sub)}</span>` : ""}</button>`;
+  const t = theaterById(S.theater);
+  const city = t.address.split(",").slice(-2).join(",").trim(); // e.g. "Lehi, UT 84043"
+  // Opens the place in Google Maps, which shows its rating, reviews, hours and photos.
+  const infoUrl = (r) => mapLink(r.address ? `${r.name}, ${r.address}, UT` : `${r.name} near ${city}`);
+  const row = (value, title, sub = "", r = null) => `<div class="eat-item">
+      <button type="button" class="eat-row" role="radio" aria-checked="${value === cur}" data-eat-pick="${esc(value)}" ${disabled}>
+        <span class="eat-name">${esc(title)}</span>${sub ? `<span class="eat-sub">${esc(sub)}</span>` : ""}</button>
+      ${r && !/megaplex/i.test(r.name) ? `<a class="eat-info" href="${esc(infoUrl(r))}" target="_blank" rel="noopener" aria-label="${esc(r.name)} on Google Maps">Info</a>` : ""}
+    </div>`;
   const groups = [
     ["Family favorites", favs],
     ["Within 1 mile", near.filter((r) => r.miles <= 1)],
@@ -257,7 +264,7 @@ function renderEatList() {
     const shown = rs.filter(match);
     if (!shown.length) continue;
     html += `<div class="eat-group">${esc(label)}</div>` + shown.map((r) =>
-      row(r.name, r.name, [r.miles != null ? `${r.miles} mi` : "", r.cuisine || (r.fastFood ? "Fast food" : "")].filter(Boolean).join(" · "))).join("");
+      row(r.name, r.name, [r.miles != null ? `${r.miles} mi` : "", r.cuisine || (r.fastFood ? "Fast food" : "")].filter(Boolean).join(" · "), r)).join("");
   }
   if (q && !html) html = `<p class="hint eat-none">No places match “${esc(S.eatSearch)}”.</p>`;
   html += `<div class="eat-group">Not listed?</div>
