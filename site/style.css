@@ -91,7 +91,7 @@ h2 { margin: 0 0 6px; font-size: 20px; display: flex; align-items: center; gap: 
 .theaters { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .theater { background: var(--panel-2); border: 2px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .theater.chosen { border-color: var(--accent); }
-.theater label.pick { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.theater .pick { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
 .theater input[type="radio"] { width: 22px; height: 22px; accent-color: var(--accent); margin-top: 2px; flex: none; }
 .theater .name { font-weight: 700; }
 .theater .addr { color: var(--muted); font-size: 13px; }
@@ -193,3 +193,32 @@ h1 { text-transform: uppercase; letter-spacing: .04em; font-weight: 800; color: 
 .ballot-picks { margin: 0 0 6px; padding-left: 20px; font-size: 14px; }
 .ballot-picks li::marker { color: var(--accent); font-weight: 700; }
 .ballot-where { color: var(--muted); font-size: 13px; }
+
+/* Theater cards are tappable; the restaurant list opens below them */
+.theater { cursor: pointer; }
+.theater:has(input:disabled) { cursor: default; }
+.eat { grid-column: 1 / -1; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.eat-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+.eat-head h3 { margin: 0; font-size: 17px; }
+.eat-current { color: var(--accent); font-size: 14px; font-weight: 600; }
+.eat-search, .eat-other {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 10px 12px; min-height: 44px;
+}
+.eat-search:focus-visible, .eat-other:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.eat-list { margin-top: 10px; max-height: 420px; overflow-y: auto; overscroll-behavior: contain; border-radius: 8px; }
+.eat-group { position: sticky; top: 0; z-index: 1; background: var(--panel-2); color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 12px 4px 6px; }
+.eat-row {
+  display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 12px; text-align: left;
+  font: inherit; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  padding: 12px 10px; min-height: 48px; cursor: pointer;
+}
+.eat-row:hover:not(:disabled) { background: rgba(255,255,255,.04); }
+.eat-row[aria-checked="true"] { background: rgba(242,181,68,.14); box-shadow: inset 3px 0 0 var(--accent); }
+.eat-row[aria-checked="true"] .eat-name::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+.eat-row:disabled { cursor: default; opacity: .7; }
+.eat-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.eat-name { font-weight: 600; }
+.eat-sub { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.eat-other { margin: 8px 0 4px; }
+.eat-empty, .eat-none { grid-column: 1 / -1; margin: 4px 0 0; }
