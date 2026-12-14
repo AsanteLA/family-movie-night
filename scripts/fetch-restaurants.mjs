@@ -48,14 +48,37 @@ async function locateTheaters() {
   if (missing.length) {
     cinemas = await overpass('[out:json][timeout:60];nwr["amenity"="cinema"](40.25,-112.15,40.80,-111.70);out center tags;');
   }
-  return config.theaters.map((t) => {
+  const found = config.theaters.map((t) => {
     if (t.lat != null && t.lon != null) return { ...t };
     const word = t.gracenoteMatch.toLowerCase();
     const hit = cinemas.find((c) => (c.tags?.name || "").toLowerCase().includes(word));
-    if (!hit) throw new Error(`Couldn't find ${t.name} on the map. Add "lat" and "lon" for it in site/config.json.`);
-    console.log(`${t.name}: matched "${hit.tags.name}"`);
-    return { ...t, ...point(hit) };
+    if (hit) {
+      console.log(`${t.name}: matched cinema "${hit.tags.name}"`);
+      return { ...t, ...point(hit) };
+    }
+    return { ...t, needsAddress: true };
   });
+  if (missing.length) console.log("Cinemas on the map:", cinemas.map((c) => c.tags?.name).filter(Boolean).join(", "));
+  for (const t of found) {
+    if (!t.needsAddress) continue;
+    const pos = await geocode(t.address);
+    if (!pos) throw new Error(`Couldn't find ${t.name} on the map. Add "lat" and "lon" for it in site/config.json.`);
+    console.log(`${t.name}: placed by street address (${pos.lat.toFixed(5)}, ${pos.lon.toFixed(5)})`);
+    Object.assign(t, pos);
+    delete t.needsAddress;
+  }
+  return found;
+}
+
+// OpenStreetMap's address search (Nominatim), used only when a theater isn't found by name.
+async function geocode(address) {
+  const url = new URL("https://nominatim.openstreetmap.org/search");
+  url.search = new URLSearchParams({ q: address, format: "jsonv2", limit: "1", countrycodes: "us" });
+  await new Promise((r) => setTimeout(r, 1100)); // Nominatim allows one request per second
+  const res = await fetch(url, { headers: { "user-agent": UA } });
+  if (!res.ok) return null;
+  const [hit] = await res.json();
+  return hit ? { lat: Number(hit.lat), lon: Number(hit.lon) } : null;
 }
 
 function cleanCuisine(c) {
