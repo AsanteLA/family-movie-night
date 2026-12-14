@@ -1,0 +1,368 @@
+import { currentPoll, pollStatus, tally, localDate, addDays } from "./schedule.mjs";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const normTitle = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
+const store = {
+  get: (k, d = null) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+const OTHER = "__other__";
+
+const S = {
+  config: null, restaurants: {}, movies: [], moviesMeta: null, showtimes: null,
+  poll: null, me: store.get("fmn-me"), filter: "all",
+  ranks: [], theater: null, eat: {}, sent: false, error: null, info: null,
+};
+const params = new URLSearchParams(location.search);
+if (params.get("code")) store.set("fmn-code", params.get("code"));
+
+async function getJSON(url, fallback) {
+  try {
+    const r = await fetch(url, { cache: "no-cache" });
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch { return fallback; }
+}
+
+// ---------------- API (AWS) or demo mode (this device only) ----------------
+const demo = () => !S.config.apiUrl;
+const api = (path) => S.config.apiUrl.replace(/\/+$/, "") + path;
+
+async function loadPoll() {
+  if (!demo()) {
+    const r = await fetch(api("/poll"), { cache: "no-store" });
+    if (!r.ok) throw new Error(`Couldn't reach the vote server (HTTP ${r.status}).`);
+    return r.json();
+  }
+  const w = currentPoll(new Date(), S.config.schedule, S.config.timeZone);
+  const status = params.get("demo") || pollStatus(w, new Date());
+  const votes = store.get(`fmn-demo-votes-${w.month}`, []);
+  const out = { ...w, status, voters: votes.map((v) => ({ name: v.name, votedAt: v.votedAt })) };
+  if (status === "closed") { out.results = tally(votes, S.config.theaters.map((t) => t.id)); out.votes = votes; }
+  return out;
+}
+
+async function sendVote(vote) {
+  if (!demo()) {
+    const r = await fetch(api(`/poll/${S.poll.month}/vote`), {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...vote, code: store.get("fmn-code", "") }),
+    });
+    const body = await r.json().catch(() => ({}));
+    if (r.status === 403) {
+      const code = prompt("Enter the family code to vote:");
+      if (code) { store.set("fmn-code", code.trim()); return sendVote(vote); }
+    }
+    if (!r.ok) throw new Error(body.error || `Vote not saved (HTTP ${r.status}).`);
+    return body;
+  }
+  const key = `fmn-demo-votes-${S.poll.month}`;
+  const votes = store.get(key, []).filter((v) => v.name !== vote.name);
+  votes.push({ ...vote, votedAt: new Date().toISOString() });
+  store.set(key, votes);
+  return loadPoll();
+}
+
+// ---------------- helpers ----------------
+const tz = () => S.config.timeZone;
+const fmtDate = (d, opts) => new Date(d).toLocaleString("en-US", { timeZone: tz(), ...opts });
+const fmtDay = (ymd, opts = { weekday: "long", month: "long", day: "numeric" }) =>
+  new Date(ymd + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", ...opts });
+function untilText(iso) {
+  const ms = Date.parse(iso) - Date.now();
+  if (ms <= 0) return "now";
+  const h = Math.floor(ms / 3600e3), m = Math.floor((ms % 3600e3) / 60e3);
+  return h >= 48 ? `${Math.round(h / 24)} days` : h ? `${h}h ${m}m` : `${m}m`;
+}
+const organizer = () => S.config.organizer || S.config.family[0];
+const theaterById = (id) => S.config.theaters.find((t) => t.id === id);
+const movieById = (id) => S.movies.find((m) => m.id === id);
+const draftKey = () => `fmn-draft-${S.poll.month}-${S.me}`;
+function showingsFor(movie, theaterId) {
+  const t = S.showtimes?.theaters?.[theaterId];
+  return t?.[normTitle(movie.title)]?.times || [];
+}
+const playingAnywhere = (m) => S.config.theaters.some((t) => showingsFor(m, t.id).length);
+const mapLink = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+function loadDraft() {
+  const d = S.me && store.get(draftKey());
+  S.ranks = d?.ranks || [];
+  S.theater = d?.theater || null;
+  S.eat = d?.eat || {};
+  S.sent = !!d?.sent;
+}
+function saveDraft(sent = false) {
+  if (!S.me) return;
+  S.sent = sent;
+  store.set(draftKey(), { ranks: S.ranks, theater: S.theater, eat: S.eat, sent });
+}
+
+// ---------------- rendering ----------------
+function renderStatus() {
+  const p = S.poll;
+  const night = `<span>Movie night: <strong>${esc(fmtDay(p.date))}</strong></span>`;
+  let pill = "", line = "";
+  if (p.status === "upcoming") {
+    pill = `<span class="pill">Voting opens soon</span>`;
+    line = `<span>Voting opens ${esc(fmtDate(p.opensAt, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} for 48 hours</span>`;
+  } else if (p.status === "open") {
+    pill = `<span class="pill open">Voting is open</span>`;
+    line = `<span>Closes in <strong>${esc(untilText(p.closesAt))}</strong> (${esc(fmtDate(p.closesAt, { weekday: "short", hour: "numeric", minute: "2-digit" }))})</span>`;
+  } else {
+    pill = `<span class="pill closed">Voting closed</span>`;
+  }
+  $("status").innerHTML = `${night} ${pill} ${line}`;
+}
+
+function renderNotice() {
+  const parts = [];
+  if (demo()) parts.push(`<div class="note warn"><b>Practice mode.</b> Votes are only saved on this device until the AWS vote server is connected (see README). Preview other stages with <a href="?demo=open">?demo=open</a> or <a href="?demo=closed">?demo=closed</a>.</div>`);
+  if (!S.moviesMeta) parts.push(`<div class="note err">The movie list hasn't been built yet. It's created by the daily GitHub Action once the TMDB key is added.</div>`);
+  if (S.error) parts.push(`<div class="note err" role="alert">${esc(S.error)}</div>`);
+  if (S.info) parts.push(`<div class="note ok" role="status">${esc(S.info)}</div>`);
+  $("notice").innerHTML = parts.join("");
+}
+
+function renderWho() {
+  const show = S.poll.status !== "closed";
+  $("who").hidden = !show;
+  if (!show) return;
+  const voted = new Set(S.poll.voters.map((v) => v.name));
+  $("names").innerHTML = S.config.family.map((n) =>
+    `<button type="button" class="chip" role="radio" aria-checked="${n === S.me}" data-name="${esc(n)}">${esc(n)}${voted.has(n) ? " ✓" : ""}</button>`).join("");
+  const done = S.config.family.filter((n) => voted.has(n));
+  const waiting = S.config.family.filter((n) => !voted.has(n));
+  $("voted").innerHTML = S.poll.status === "open"
+    ? `<span class="done">${done.length ? "Voted: " + esc(done.join(", ")) : "No votes yet."}</span>${waiting.length ? ` · Still waiting on: ${esc(waiting.join(", "))}` : " · Everyone's in! 🎉"}`
+    : "";
+}
+
+const FILTERS = [
+  ["all", "All"],
+  ["kids", "G & PG"],
+  ["pg13", "PG-13"],
+  ["r", "R"],
+  ["out", "Out now"],
+  ["soon", "Opening soon"],
+  ["megaplex", "Showing at Megaplex"],
+];
+function passes(m, today) {
+  switch (S.filter) {
+    case "kids": return ["G", "PG"].includes(m.rating);
+    case "pg13": return m.rating === "PG-13";
+    case "r": return m.rating === "R";
+    case "out": return m.releaseDate <= today;
+    case "soon": return m.releaseDate > today;
+    case "megaplex": return playingAnywhere(m);
+    default: return true;
+  }
+}
+
+function renderPick() {
+  const show = S.poll.status !== "closed";
+  $("pick").hidden = !show;
+  if (!show) return;
+  const filters = FILTERS.filter(([k]) => k !== "megaplex" || S.showtimes?.available);
+  $("filters").innerHTML = filters.map(([k, label]) =>
+    `<button type="button" class="chip" aria-pressed="${S.filter === k}" data-filter="${k}">${label}</button>`).join("");
+
+  const today = localDate(new Date(), tz());
+  const list = S.movies.filter((m) => passes(m, today));
+  const canVote = S.poll.status === "open" && S.me;
+  if (!list.length) { $("grid").innerHTML = `<p class="empty">No movies match that filter.</p>`; return; }
+  $("grid").innerHTML = list.map((m) => {
+    const r = S.ranks.findIndex((x) => x.id === m.id);
+    const tags = [];
+    if (m.releaseDate > today) tags.push(`<span class="tag soon">Opens ${esc(fmtDay(m.releaseDate, { month: "short", day: "numeric" }))}</span>`);
+    else if (m.releaseDate >= addDays(today, -14)) tags.push(`<span class="tag new">New</span>`);
+    if (m.rating) tags.push(`<span class="tag">${esc(m.rating)}</span>`);
+    const facts = [m.runtime ? `${Math.floor(m.runtime / 60)}h ${m.runtime % 60}m` : null, m.genres?.slice(0, 2).join(", "), m.score ? `★ ${m.score}` : null].filter(Boolean).join(" · ");
+    const label = `${m.title}${r >= 0 ? `, your pick number ${r + 1}` : ""}`;
+    return `<div class="card ${r >= 0 ? "ranked" : ""} ${canVote ? "" : "disabled"}" data-id="${m.id}" ${canVote ? `role="button" tabindex="0" aria-pressed="${r >= 0}" aria-label="${esc(label)}"` : ""} title="${esc(m.overview)}">
+      ${m.poster ? `<img class="poster" src="${esc(m.poster)}" alt="" loading="lazy">` : `<div class="poster blank">${esc(m.title)}</div>`}
+      ${r >= 0 ? `<span class="rank" aria-hidden="true">${r + 1}</span>` : ""}
+      <div class="tag-row">${tags.join("")}</div>
+      <div class="meta">
+        <span class="t">${esc(m.title)}</span>
+        <span class="s">${esc(facts)}</span>
+        ${playingAnywhere(m) ? `<span class="s" style="color:var(--green)">Showing at Megaplex</span>` : ""}
+        <span class="links">
+          ${m.trailer ? `<a href="${esc(m.trailer)}" target="_blank" rel="noopener" data-link>Trailer</a>` : ""}
+          <a href="${esc(m.tmdbUrl)}" target="_blank" rel="noopener" data-link>Details</a>
+        </span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderWhere() {
+  const show = S.poll.status !== "closed";
+  $("where").hidden = !show;
+  if (!show) return;
+  const disabled = S.poll.status === "open" && S.me ? "" : "disabled";
+  $("theaters").innerHTML = S.config.theaters.map((t) => {
+    const opts = (S.restaurants[t.id] || []).map((r) => r.name);
+    const cur = S.eat[t.id] || "";
+    const isOther = cur && !opts.includes(cur);
+    return `<div class="theater ${S.theater === t.id ? "chosen" : ""}">
+      <label class="pick">
+        <input type="radio" name="theater" value="${esc(t.id)}" ${S.theater === t.id ? "checked" : ""} ${disabled}>
+        <span><span class="name">${esc(t.name)}</span><br><span class="addr">${esc(t.address)} · <a href="${esc(mapLink(t.name + " " + t.address))}" target="_blank" rel="noopener">Map</a></span></span>
+      </label>
+      <label class="lbl" for="eat-${esc(t.id)}">If we go here, I'd like to eat at…</label>
+      <select id="eat-${esc(t.id)}" data-eat="${esc(t.id)}" ${disabled}>
+        <option value="">No preference</option>
+        ${opts.map((o) => `<option ${o === cur ? "selected" : ""}>${esc(o)}</option>`).join("")}
+        <option value="${OTHER}" ${isOther ? "selected" : ""}>Somewhere else (type it)…</option>
+      </select>
+      <input type="text" data-eat-other="${esc(t.id)}" placeholder="Restaurant name" maxlength="80" value="${isOther ? esc(cur) : ""}" ${isOther ? "" : "hidden"} ${disabled} aria-label="Other restaurant near ${esc(t.name)}">
+    </div>`;
+  }).join("");
+}
+
+function renderTray() {
+  const show = S.poll.status === "open" && !!S.me;
+  $("tray").hidden = !show;
+  if (!show) return;
+  $("tray-picks").innerHTML = [0, 1, 2].map((i) =>
+    `<li>${S.ranks[i] ? `<b>${esc(S.ranks[i].title)}</b>` : "<i>tap a movie</i>"}</li>`).join("");
+  const btn = $("submit");
+  btn.disabled = !S.ranks.length;
+  btn.textContent = S.sent ? "Update my vote" : `Send ${S.me}'s vote`;
+}
+
+function renderResults() {
+  const el = $("results");
+  const res = S.poll.results;
+  el.hidden = S.poll.status !== "closed";
+  if (el.hidden) return;
+  if (!res?.movie) {
+    el.innerHTML = `<div class="panel"><h2>No votes came in this month</h2><p class="hint">Pick something together, or wait for next month's vote.</p></div>`;
+    return;
+  }
+  const m = movieById(res.movie.id) || { title: res.movie.title };
+  const t = theaterById(res.theater);
+  const times = t && m.id ? showingsFor(m, t.id) : [];
+  let timesHtml;
+  if (times.length) {
+    timesHtml = `<div class="times">${times.map((s) => {
+      const label = fmtDate(/[zZ]|[+-]\d\d:?\d\d$/.test(s.time) ? s.time : s.time + "Z", { hour: "numeric", minute: "2-digit", timeZone: "UTC" }) + (s.format ? ` · ${s.format}` : "");
+      return s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(label)}</a>` : `<span>${esc(label)}</span>`;
+    }).join("")}</div>`;
+  } else {
+    timesHtml = `Not posted yet. ${t ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Check Megaplex</a>` : ""}`;
+  }
+  const rest = res.restaurant;
+  el.innerHTML = `<div class="results">
+    ${m.poster ? `<img src="${esc(m.poster)}" alt="Poster for ${esc(m.title)}">` : "<div></div>"}
+    <div>
+      <div class="kicker">The family has spoken</div>
+      <h2>${res.movieTie?.length ? "It's a tie!" : esc(m.title)}</h2>
+      ${res.movieTie?.length ? `<p class="note warn">${esc(res.movieTie.join(" and "))} tied. ${esc(organizer())} makes the final call.</p>` : ""}
+      <dl>
+        <dt>When</dt><dd>${esc(fmtDay(S.poll.date))}</dd>
+        <dt>Where</dt><dd>${t ? `${esc(t.name)} · <a href="${esc(mapLink(t.name + " " + t.address))}" target="_blank" rel="noopener">Map</a>` : "Family's choice"}</dd>
+        <dt>Dinner</dt><dd>${res.restaurantTie?.length ? `Tie: ${esc(res.restaurantTie.join(" or "))} (${esc(organizer())} decides)` : rest ? `${esc(rest.name)} · <a href="${esc(mapLink(rest.name + " near " + (t?.address || "")))}" target="_blank" rel="noopener">Map</a>` : "No restaurant picks for this theater"}</dd>
+        <dt>Showtimes</dt><dd>${timesHtml}</dd>
+      </dl>
+      <b>Movie standings</b> <span class="hint">(1st = 3 pts, 2nd = 2, 3rd = 1)</span>
+      <ol class="standings">${res.movieRank.slice(0, 5).map((r) => `<li><b>${esc(r.title)}</b>: ${r.points} ${r.points === 1 ? "pt" : "pts"} (${esc(r.voters.join(", "))})</li>`).join("")}</ol>
+      <p class="hint" style="margin-top:10px">Votes from: ${esc(res.voters.join(", "))}${res.theaterRank.length ? ` · Theater votes: ${res.theaterRank.map((x) => `${esc(theaterById(x.id)?.name || x.id)} ${x.votes}`).join(", ")}` : ""}</p>
+    </div>
+  </div>`;
+}
+
+function render() {
+  renderStatus(); renderNotice(); renderResults(); renderWho(); renderPick(); renderWhere(); renderTray();
+  if (S.moviesMeta) $("updated").textContent = ` Movie list updated ${fmtDate(S.moviesMeta.generatedAt, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.`;
+}
+
+// ---------------- events ----------------
+function toggleRank(id) {
+  if (S.poll.status !== "open" || !S.me) return;
+  const i = S.ranks.findIndex((x) => x.id === id);
+  if (i >= 0) S.ranks.splice(i, 1);
+  else if (S.ranks.length < 3) S.ranks.push({ id, title: movieById(id).title });
+  else { S.info = null; S.error = "You already have 3 picks. Tap one to remove it first."; renderNotice(); return; }
+  S.error = null;
+  saveDraft(S.sent);
+  renderPick(); renderTray();
+}
+
+document.addEventListener("click", async (e) => {
+  const name = e.target.closest("[data-name]");
+  if (name) { S.me = name.dataset.name; store.set("fmn-me", S.me); loadDraft(); S.info = S.error = null; render(); return; }
+  const f = e.target.closest("[data-filter]");
+  if (f) { S.filter = f.dataset.filter; renderPick(); return; }
+  if (e.target.closest("[data-link]")) return;
+  const card = e.target.closest(".card[data-id]");
+  if (card) { toggleRank(Number(card.dataset.id)); return; }
+  if (e.target.id === "submit") await submit();
+});
+document.addEventListener("keydown", (e) => {
+  const card = e.target.closest?.(".card[data-id][role=button]");
+  if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleRank(Number(card.dataset.id)); }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.name === "theater") { S.theater = e.target.value; saveDraft(S.sent); renderWhere(); return; }
+  const eat = e.target.dataset.eat;
+  if (eat) {
+    const other = document.querySelector(`[data-eat-other="${CSS.escape(eat)}"]`);
+    if (e.target.value === OTHER) { other.hidden = false; other.focus(); S.eat[eat] = other.value.trim(); }
+    else { other.hidden = true; S.eat[eat] = e.target.value; }
+    if (!S.eat[eat]) delete S.eat[eat];
+    saveDraft(S.sent);
+  }
+});
+document.addEventListener("input", (e) => {
+  const id = e.target.dataset.eatOther;
+  if (id) { S.eat[id] = e.target.value.trim(); if (!S.eat[id]) delete S.eat[id]; saveDraft(S.sent); }
+});
+
+async function submit() {
+  const btn = $("submit");
+  btn.disabled = true;
+  S.error = S.info = null;
+  try {
+    S.poll = await sendVote({ name: S.me, movies: S.ranks, theater: S.theater, restaurants: S.eat });
+    saveDraft(true);
+    S.info = `Got it, ${S.me}! You can change your vote until voting closes ${fmtDate(S.poll.closesAt, { weekday: "short", hour: "numeric", minute: "2-digit" })}.`;
+  } catch (err) {
+    S.error = err.message;
+  }
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ---------------- start ----------------
+async function start() {
+  S.config = await getJSON("config.json");
+  document.title = $("title").textContent = S.config.siteTitle || "Family Movie Night";
+  if (S.me && !S.config.family.includes(S.me)) S.me = null;
+  const [rest, movies, shows] = await Promise.all([
+    getJSON("restaurants.json", {}), getJSON("movies.json", null), getJSON("showtimes.json", null),
+  ]);
+  S.restaurants = rest;
+  S.moviesMeta = movies;
+  S.movies = movies?.movies || [];
+  S.showtimes = shows;
+  try {
+    S.poll = await loadPoll();
+  } catch (err) {
+    S.error = err.message;
+    S.poll = { ...currentPoll(new Date(), S.config.schedule, S.config.timeZone), status: "upcoming", voters: [] };
+  }
+  loadDraft();
+  render();
+  setInterval(async () => {
+    const before = S.poll.status;
+    renderStatus();
+    if (before !== pollStatus(S.poll, new Date()) && !params.get("demo")) {
+      try { S.poll = await loadPoll(); render(); } catch {}
+    }
+  }, 30000);
+}
+start();

@@ -1,0 +1,69 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Family Movie Night vote API (Lambda + DynamoDB + HTTP API)
+
+Parameters:
+  FamilyCode:
+    Type: String
+    NoEcho: true
+    Description: Short shared code the family enters once to vote (keeps strangers out).
+  AllowedOrigin:
+    Type: String
+    Description: Your GitHub Pages address, e.g. https://yourname.github.io
+
+Resources:
+  VotesTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: month, AttributeType: S }
+        - { AttributeName: name, AttributeType: S }
+      KeySchema:
+        - { AttributeName: month, KeyType: HASH }
+        - { AttributeName: name, KeyType: RANGE }
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowMethods: [GET, PUT, OPTIONS]
+        AllowHeaders: [content-type]
+        MaxAge: 3600
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 5
+
+  VoteFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handler.handler
+      Runtime: nodejs22.x
+      Architectures: [arm64]
+      MemorySize: 256
+      Timeout: 10
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref VotesTable
+          FAMILY_CODE: !Ref FamilyCode
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref VotesTable }
+      Events:
+        Poll:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Method: GET, Path: /poll }
+        PollMonth:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Method: GET, Path: "/poll/{month}" }
+        Vote:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Method: PUT, Path: "/poll/{month}/vote" }
+
+Outputs:
+  ApiUrl:
+    Description: Paste this into site/config.json as "apiUrl"
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"

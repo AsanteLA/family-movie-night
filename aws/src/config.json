@@ -1,0 +1,52 @@
+{
+  "siteTitle": "Family Movie Night",
+  "family": ["Mom", "Dad", "Kid 1", "Kid 2"],
+  "organizer": "Mom",
+  "timeZone": "America/Denver",
+
+  "apiUrl": "",
+
+  "schedule": {
+    "movieNightWeekday": 6,
+    "movieNightNth": 2,
+    "pollOpensDaysBefore": 10,
+    "pollOpensHour": 18,
+    "pollHours": 48,
+    "overrides": {
+      "2027-01": { "date": "2027-01-16" }
+    }
+  },
+
+  "movies": {
+    "lookbackDays": 60,
+    "region": "US",
+    "maxMovies": 40
+  },
+
+  "theaters": [
+    {
+      "id": "daybreak",
+      "name": "Megaplex Daybreak",
+      "address": "11068 S Grandville Ave, South Jordan, UT 84009",
+      "zip": "84009",
+      "gracenoteMatch": "Daybreak",
+      "url": "https://megaplex.com/"
+    },
+    {
+      "id": "jordan-commons",
+      "name": "Megaplex Jordan Commons",
+      "address": "9400 S State St, Sandy, UT 84070",
+      "zip": "84070",
+      "gracenoteMatch": "Jordan Commons",
+      "url": "https://megaplex.com/"
+    },
+    {
+      "id": "thanksgiving-point",
+      "name": "Megaplex Thanksgiving Point",
+      "address": "2935 N Thanksgiving Way, Lehi, UT 84043",
+      "zip": "84043",
+      "gracenoteMatch": "Thanksgiving Point",
+      "url": "https://megaplex.com/"
+    }
+  ]
+}

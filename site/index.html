@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Movie Night</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍿</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Once a month, all of us</p>
+      <h1 id="title">Family Movie Night</h1>
+      <div id="status" class="status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="notice"></div>
+    <section id="results" hidden></section>
+
+    <section id="who" class="panel" hidden>
+      <h2><span class="step">1</span> Who's voting?</h2>
+      <div id="names" class="chips" role="radiogroup" aria-label="Your name"></div>
+      <div id="voted" class="voted"></div>
+    </section>
+
+    <section id="pick" class="panel" hidden>
+      <h2><span class="step">2</span> Rank your top 3 movies</h2>
+      <p class="hint">Tap a poster to make it your 1st pick, tap another for 2nd, then 3rd. Tap again to remove it.</p>
+      <div id="filters" class="chips small" role="group" aria-label="Filter movies"></div>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="where" class="panel" hidden>
+      <h2><span class="step">3</span> Which theater, and where should we eat?</h2>
+      <p class="hint">Choose a theater, then pick a restaurant for any theater you'd be happy with (dinner goes to the winning theater's favorite).</p>
+      <div id="theaters" class="theaters"></div>
+    </section>
+
+    <footer class="credits">
+      Movie data from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.
+      This site uses the TMDB API but is not endorsed or certified by TMDB.
+      <span id="updated"></span>
+    </footer>
+  </main>
+
+  <div id="tray" class="tray" hidden>
+    <div class="wrap tray-inner">
+      <ol id="tray-picks"></ol>
+      <button id="submit" class="btn primary" type="button">Send my vote</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

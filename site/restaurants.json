@@ -1,0 +1,16 @@
+{
+  "_note": "Starter list: check each place is open before relying on it, and add your family's favorites. Anyone can also write in a suggestion when they vote.",
+  "daybreak": [
+    { "name": "Eat at the Megaplex (food inside)" },
+    { "name": "Kneaders Bakery & Cafe" }
+  ],
+  "jordan-commons": [
+    { "name": "Eat at the Megaplex (food inside)" }
+  ],
+  "thanksgiving-point": [
+    { "name": "Eat at the Megaplex (food inside)" },
+    { "name": "Trellis Cafe" },
+    { "name": "Harvest" },
+    { "name": "Via 313" }
+  ]
+}
